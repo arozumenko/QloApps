@@ -3189,14 +3189,10 @@ body.order-opc #HOOK_PAYMENT p.payment_module > a::after {
   content: none !important;
 }
 
-/* Muted <span> inside the link (e.g. "(order processing will be longer)") */
+/* Qualifier span inside payment links e.g. "(order processing will be longer)" — hidden (v67 / Issue 2) */
 body.order-opc p.payment_module > a > span:not(.err_duitku_unavalible),
 body.order-opc #HOOK_PAYMENT p.payment_module > a > span:not(.err_duitku_unavalible) {
-  font-size: 13px !important;
-  font-weight: 400 !important;
-  color: var(--hc-text-muted) !important;
-  margin-left: auto !important;
-  white-space: nowrap !important;
+  display: none !important;
 }
 
 /* Duitku unavailable error span */
@@ -3362,4 +3358,61 @@ body.order-opc button.btn-cancel:hover {
 
 /* ============================================================
    END — v66 CHECKOUT CTA buttons
+   ============================================================ */
+
+/* ============================================================
+   CHECKOUT — polish fixes  (v67 / Issues 1, 2, 3)
+   Scope: body.order-opc only.
+
+   Issue 1: Initial "Save" button in guest/new-account form renders
+            Bootstrap blue. The button is button#submitAccount inside
+            div.opc-add-save — not covered by prior TASK-5 rules which
+            only targeted a.submit-guest-details (the post-save Proceed link).
+   Issue 2: "(order processing will be longer)" qualifier span hidden
+            (rule updated in-line above at ~line 3193).
+   Issue 3: "PAYMENT RESOURCE" all-caps section label hidden — the parent
+            Payment Information card heading already identifies the section.
+   ============================================================ */
+
+/* Issue 1 — Save button: navy pill, matching all other primary CTAs */
+body.order-opc .opc-add-save button,
+body.order-opc button#submitAccount {
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 12px 22px !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+  transition: background .12s ease, border-color .12s ease;
+  float: none !important;
+}
+
+body.order-opc .opc-add-save button:hover,
+body.order-opc button#submitAccount:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+}
+
+/* Issue 3 — "PAYMENT RESOURCE" section label: hidden (redundant with card heading) */
+body.order-opc p.block-small-header {
+  display: none !important;
+}
+
+/* ============================================================
+   END — v67 CHECKOUT polish
    ============================================================ */
