@@ -89,18 +89,18 @@
 							{block name='displayRoomTypeDetailRoomTypeImageBlockBefore'}
 								{hook h='displayRoomTypeDetailRoomTypeImageBlockBefore' id_product=$product->id}
 							{/block}
-							<!-- product img-->
+							<!-- product img — Hotels.com gallery layout -->
 							{block name='product_images'}
-								<div class="row">
+								<div class="hc-gallery">
 
 									{block name='product_cover_image'}
-										<div id="image-block-cont" class="col-xs-12 col-sm-9 col-sm-push-3 col-md-10 col-md-push-2">
+										<div class="hc-gallery__main" id="image-block-cont">
+											<!-- left chevron -->
+											{if isset($images) && count($images) > 1}
+												<button class="hc-gallery__chev hc-gallery__chev--left" aria-label="{l s='Previous image'}" type="button">&#8249;</button>
+											{/if}
+
 											<div id="image-block" class="clearfix">
-												<!-- {if $product->new}
-													<span class="new-box">
-														<span class="new-label">{l s='New'}</span>
-													</span>
-												{/if} -->
 												{if $product->on_sale}
 													<span class="sale-box no-print">
 														<span class="sale-label">{l s='Sale!'}</span>
@@ -116,75 +116,57 @@
 															</a>
 														{else}
 															<img id="bigpic" itemprop="image" src="{$link->getImageLink($product->link_rewrite, $cover.id_image, 'large_default')|escape:'html':'UTF-8'}" title="{if !empty($cover.legend)}{$cover.legend|escape:'html':'UTF-8'}{else}{$product->name|escape:'html':'UTF-8'}{/if}" alt="{if !empty($cover.legend)}{$cover.legend|escape:'html':'UTF-8'}{else}{$product->name|escape:'html':'UTF-8'}{/if}" width="{$largeSize.width}" height="{$largeSize.height}"/>
-															<!-- {if !$content_only}
-																<span class="span_link no-print">{l s='View larger'}</span>
-															{/if} -->
 														{/if}
 													</span>
 												{else}
 													<span id="view_full_size">
 														<img itemprop="image" src="{$img_prod_dir}{$lang_iso}-default-large_default.jpg" id="bigpic" alt="" title="{$product->name|escape:'html':'UTF-8'}" width="{$largeSize.width}" height="{$largeSize.height}"/>
-														{* {if !$content_only}
-															<span class="span_link">
-																{l s='View larger'}
-															</span>
-														{/if} *}
 													</span>
 												{/if}
 												{block name='displayRoomTypeImageAfter'}
 													{hook h="displayRoomTypeImageAfter"}
 												{/block}
-											</div> <!-- end image-block -->
-										</div>
-									{/block}
-									{block name='product_thumbnails'}
-										<div class="col-xs-12 col-sm-3 col-sm-pull-9 col-md-2 col-md-pull-10">
-											{if isset($images) && count($images) > 0}
-												<!-- thumbnails -->
-													<div id="views_block" class="clearfix {if isset($images) && count($images) < 2}hidden{/if}">
-														{if isset($images) && count($images) > 2}
-															{* <span class="view_scroll_spacer"> *}
-																<a id="view_scroll_left" class="" title="{l s='Other views'}" href="javascript:{ldelim}{rdelim}">
-																	{l s='Previous'}
-																</a>
-															{* </span> *}
-														{/if}
-														<div id="thumbs_list">
-															<ul id="thumbs_list_frame">
-															{if isset($images)}
-																{foreach from=$images item=image name=thumbnails}
-																	{assign var=imageIds value="`$product->id`-`$image.id_image`"}
-																	{if !empty($image.legend)}
-																		{assign var=imageTitle value=$image.legend|escape:'html':'UTF-8'}
-																	{else}
-																		{assign var=imageTitle value=$product->name|escape:'html':'UTF-8'}
-																	{/if}
-																	<li id="thumbnail_{$image.id_image}"{if $smarty.foreach.thumbnails.last} class="last"{/if}>
-																		<a {if $jqZoomEnabled && $have_image && !$content_only} href="javascript:void(0);" rel="{ldelim}gallery: 'gal1', smallimage: '{$link->getImageLink($product->link_rewrite, $imageIds, 'large_default')|escape:'html':'UTF-8'}',largeimage: '{$link->getImageLink($product->link_rewrite, $imageIds, 'thickbox_default')|escape:'html':'UTF-8'}'{rdelim}"{else} href="{$link->getImageLink($product->link_rewrite, $imageIds, 'thickbox_default')|escape:'html':'UTF-8'}"	data-fancybox-group="other-views" class="fancybox{if $image.id_image == $cover.id_image} shown{/if}"{/if} title="{$imageTitle}">
-																			<img class="img-responsive" id="thumb_{$image.id_image}" src="{$link->getImageLink($product->link_rewrite, $imageIds, 'cart_default')|escape:'html':'UTF-8'}" alt="{$imageTitle}" title="{$imageTitle}"{if isset($cartSize)} height="{$cartSize.height}" width="{$cartSize.width}"{/if} itemprop="image" />
-																		</a>
-																	</li>
-																{/foreach}
-															{/if}
-															{block name='displayRoomTypeThumbnailsBottom'}
-																{hook h='displayRoomTypeThumbnailsBottom'}
-															{/block}
-															</ul>
-														</div> <!-- end thumbs_list -->
-														{if isset($images) && count($images) > 2}
-															<a id="view_scroll_right" title="{l s='Other views'}" href="javascript:{ldelim}{rdelim}">
-																{l s='Next'}
-															</a>
-														{/if}
-														{block name='displayRoomTypeThumbnailsAfter'}
-															{hook h="displayRoomTypeThumbnailsAfter"}
-														{/block}
-													</div> <!-- end views-block -->
-												<!-- end thumbnails -->
+											</div><!-- end image-block -->
+
+											<!-- right chevron -->
+											{if isset($images) && count($images) > 1}
+												<button class="hc-gallery__chev hc-gallery__chev--right" aria-label="{l s='Next image'}" type="button">&#8250;</button>
 											{/if}
-										</div>
+										</div><!-- end hc-gallery__main -->
 									{/block}
-								</div>
+
+									{block name='product_thumbnails'}
+										{if isset($images) && count($images) > 1}
+											<div id="views_block" class="hc-gallery__thumbs-wrap">
+												<ul id="thumbs_list_frame" class="hc-gallery__thumbs">
+													{if isset($images)}
+														{foreach from=$images item=image name=thumbnails}
+															{assign var=imageIds value="`$product->id`-`$image.id_image`"}
+															{if !empty($image.legend)}
+																{assign var=imageTitle value=$image.legend|escape:'html':'UTF-8'}
+															{else}
+																{assign var=imageTitle value=$product->name|escape:'html':'UTF-8'}
+															{/if}
+															<li id="thumbnail_{$image.id_image}" class="hc-gallery__thumb-item{if $image.id_image == $cover.id_image} selected{/if}">
+																<a {if $jqZoomEnabled && $have_image && !$content_only} href="javascript:void(0);" rel="{ldelim}gallery: 'gal1', smallimage: '{$link->getImageLink($product->link_rewrite, $imageIds, 'large_default')|escape:'html':'UTF-8'}',largeimage: '{$link->getImageLink($product->link_rewrite, $imageIds, 'thickbox_default')|escape:'html':'UTF-8'}'{rdelim}"{else} href="{$link->getImageLink($product->link_rewrite, $imageIds, 'thickbox_default')|escape:'html':'UTF-8'}" data-fancybox-group="other-views" class="fancybox{if $image.id_image == $cover.id_image} shown{/if}"{/if} title="{$imageTitle}">
+																	<img class="img-responsive" id="thumb_{$image.id_image}" src="{$link->getImageLink($product->link_rewrite, $imageIds, 'cart_default')|escape:'html':'UTF-8'}" alt="{$imageTitle}" title="{$imageTitle}" itemprop="image" />
+																</a>
+															</li>
+														{/foreach}
+													{/if}
+													{block name='displayRoomTypeThumbnailsBottom'}
+														{hook h='displayRoomTypeThumbnailsBottom'}
+													{/block}
+												</ul>
+												{block name='displayRoomTypeThumbnailsAfter'}
+													{hook h="displayRoomTypeThumbnailsAfter"}
+												{/block}
+											</div><!-- end views_block -->
+										{/if}
+									{/block}
+
+								</div><!-- end hc-gallery -->
+
 								{if isset($images) && count($images) > 1}
 									<p class="resetimg clear no-print">
 										<span id="wrapResetImages" style="display: none;">
@@ -880,5 +862,42 @@
 			{addJsDefL name=out_of_stock_text}{l s='Requested quantitity is out of stock' js=1}{/addJsDefL}
 		{/strip}
 	{/block}
+	{if isset($images) && count($images) > 1}
+		<script>
+		{literal}
+		(function($) {
+			/* HC Gallery — chevron navigation */
+			function hcGalleryStep(direction) {
+				var $thumbs = $('#thumbs_list_frame .hc-gallery__thumb-item');
+				if (!$thumbs.length) return;
+				var $shown  = $thumbs.find('a.shown').closest('li');
+				if (!$shown.length) $shown = $thumbs.first();
+				var idx     = $thumbs.index($shown);
+				var next    = (direction === 'next')
+					? (idx + 1) % $thumbs.length
+					: (idx - 1 + $thumbs.length) % $thumbs.length;
+				var $nextThumb = $thumbs.eq(next).find('a');
+				if ($nextThumb.length) {
+					$nextThumb.trigger('mouseover');
+					/* scroll thumb strip so the active item is visible */
+					var $strip = $('#thumbs_list_frame');
+					if ($strip.length) {
+						var itemLeft = $thumbs.eq(next)[0].offsetLeft;
+						$strip[0].scrollLeft = itemLeft - 8;
+					}
+				}
+			}
+			$(document).on('click', '.hc-gallery__chev--left',  function(e) { e.stopPropagation(); hcGalleryStep('prev'); });
+			$(document).on('click', '.hc-gallery__chev--right', function(e) { e.stopPropagation(); hcGalleryStep('next'); });
+
+			/* Keep .selected class in sync with the .shown thumb anchor */
+			$(document).on('mouseover', '#views_block li a', function() {
+				$('#thumbs_list_frame .hc-gallery__thumb-item').removeClass('selected');
+				$(this).closest('.hc-gallery__thumb-item').addClass('selected');
+			});
+		}(jQuery));
+		{/literal}
+		</script>
+	{/if}
 	{/if}
 {/block}

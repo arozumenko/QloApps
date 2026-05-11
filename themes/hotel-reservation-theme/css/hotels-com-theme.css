@@ -1680,6 +1680,174 @@ button[type="submit"].btn-primary {
    The modify-search strip (.header-rmsearch-details-wrapper)
    is kept — it is contextual info (hotel + dates) on this page.
    ============================================================ */
+/* ============================================================
+   PRODUCT PAGE — Hotels.com style image gallery
+   ============================================================ */
+
+/* Gallery wrapper: vertical flex column */
+.hc-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+
+/* Main image container */
+.hc-gallery__main {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f4;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  cursor: pointer;
+}
+
+/* Force the main image to fill the container */
+.hc-gallery__main img,
+.hc-gallery__main #view_full_size,
+.hc-gallery__main #view_full_size > a,
+.hc-gallery__main #view_full_size > span,
+#image-block {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hc-gallery__main #image-block img,
+.hc-gallery__main #bigpic,
+.hc-gallery__main .jqzoom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Remove any default padding/margin from the inner span */
+.hc-gallery__main #view_full_size {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chevron buttons */
+.hc-gallery__chev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.95);
+  color: var(--hc-navy, #00355f);
+  border: 1px solid rgba(0,0,0,.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 10;
+  transition: background .12s ease, transform .12s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  padding: 0;
+  outline: none;
+}
+
+.hc-gallery__chev:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.hc-gallery__chev--left  { left: 12px; }
+.hc-gallery__chev--right { right: 12px; }
+
+/* Thumbnail strip */
+.hc-gallery__thumbs-wrap {
+  overflow: hidden;
+}
+
+.hc-gallery__thumbs {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  padding: 4px 0 8px;
+  list-style: none;
+  margin: 0;
+  /* hide scrollbar on WebKit */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,0,0,.2) transparent;
+}
+
+.hc-gallery__thumbs::-webkit-scrollbar {
+  height: 4px;
+}
+.hc-gallery__thumbs::-webkit-scrollbar-track { background: transparent; }
+.hc-gallery__thumbs::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.2);
+  border-radius: 2px;
+}
+
+.hc-gallery__thumb-item {
+  flex: 0 0 100px !important;
+  width: 100px !important;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color .12s ease, opacity .12s ease;
+  list-style: none;
+  float: none !important;
+}
+
+.hc-gallery__thumb-item:hover {
+  opacity: .88;
+}
+
+.hc-gallery__thumb-item.selected,
+.hc-gallery__thumb-item.last.selected {
+  border-color: var(--hc-navy, #00355f);
+}
+
+.hc-gallery__thumb-item a {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+
+.hc-gallery__thumb-item img {
+  width: 100% !important;
+  height: 70px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* Override Bootstrap column/float behaviour that would
+   otherwise re-apply the vertical sidebar layout */
+body.product .room_type_img_containter .hc-gallery,
+body.product .room_type_img_containter .hc-gallery__main,
+body.product .room_type_img_containter #image-block-cont {
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* ============================================================
+   END PRODUCT PAGE — image gallery
+   ============================================================ */
+
+/* PRODUCT PAGE — header override */
 body.product #header {
   height: auto !important;
   min-height: auto !important;
