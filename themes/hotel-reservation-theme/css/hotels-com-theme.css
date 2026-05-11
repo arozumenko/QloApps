@@ -1671,3 +1671,33 @@ button[type="submit"].btn-primary {
 }
 
 /* .htlRoomTypeDescTextContainer no longer exists in the template — no rule needed */
+
+/* ============================================================
+   PRODUCT PAGE — collapse the hero header to just the nav bar
+   Body class confirmed via DevTools: body.product
+   The 600px dark hero makes no sense on a room detail page;
+   collapse it to auto height and strip the dead space.
+   The modify-search strip (.header-rmsearch-details-wrapper)
+   is kept — it is contextual info (hotel + dates) on this page.
+   ============================================================ */
+body.product #header {
+  height: auto !important;
+  min-height: auto !important;
+  max-height: none !important;
+  background-image: none !important;
+}
+body.product #header::before {
+  display: none !important;
+}
+/* The .header-hotel-name title belongs only on the homepage hero */
+body.product .header-hotel-name {
+  display: none !important;
+}
+/* The search panel inside .header-top inflates height on product page —
+   hide it. The modify-search strip is rendered outside .header-top
+   (via displayAfterHookTop hook) so it is unaffected. */
+body.product .header-top .hc-search-form,
+body.product .header-rmsearch-container,
+body.product .header-rmsearch-wrapper {
+  display: none !important;
+}
