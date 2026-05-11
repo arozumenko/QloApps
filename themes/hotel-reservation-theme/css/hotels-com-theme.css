@@ -1084,11 +1084,121 @@ button.hc-search-btn:hover,
   text-transform: capitalize;
 }
 
-/* ------------------------------------------------------------ buttons */
+/* === HC button system ============================================
+   Reusable token-driven button rules.
+   Three tiers: Primary (navy solid), Secondary (navy outlined), Small/Tertiary (navy solid small).
+   Applied via .hc-btn--* utility classes OR aggregator selectors that
+   target legacy QloApps button classes so no template edits are needed.
+   ================================================================= */
+
+/* ---- Base reset shared by all HC buttons ---- */
+.hc-btn,
+button.book_now_submit,
+button.exclusive,
+#booking_action_block #add_to_cart button,
+.button-container a.button-medium,
+.htlRoomTypeBookNow,
 .btn-primary,
-.exclusive,
-.newsletter-btn,
-button[type="submit"].btn-primary {
+button[type="submit"].btn,
+.exclusive_large,
+#button_order_cart,
+.header-rmsearch-details-wrapper .modify_roomtype_search_btn,
+.header-rmsearch-details-wrapper button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  padding: 12px 22px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+/* ---- Primary — solid navy pill (Reserve, Book Now, Checkout) ---- */
+.hc-btn--primary,
+.button-container a.button-medium,
+.htlRoomTypeBookNow {
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  color: #fff !important;
+  border-color: var(--hc-navy) !important;
+}
+.hc-btn--primary:hover,
+.button-container a.button-medium:hover,
+.htlRoomTypeBookNow:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+}
+
+/* ---- Secondary — outlined navy pill (Continue browsing, Modify search) ---- */
+.hc-btn--secondary,
+.button-container span.continue,
+.button-container .continue,
+.header-rmsearch-details-wrapper .modify_roomtype_search_btn {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: var(--hc-navy) !important;
+  border-color: var(--hc-navy) !important;
+}
+.hc-btn--secondary:hover,
+.button-container span.continue:hover,
+.header-rmsearch-details-wrapper .modify_roomtype_search_btn:hover {
+  background: rgba(0, 26, 61, 0.04) !important;
+  background-color: rgba(0, 26, 61, 0.04) !important;
+  color: var(--hc-navy) !important;
+  border-color: var(--hc-navy) !important;
+}
+
+/* ---- Tertiary/small — service product SELECT buttons → navy solid ---- */
+.hc-btn--small,
+.btn-success,
+button.btn-success,
+a.btn-success,
+.btn-service-product,
+button.btn-service-product,
+.add_roomtype_product,
+button.add_roomtype_product,
+.select_room_service,
+button.select_room_service {
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  transition: background .12s ease, border-color .12s ease;
+}
+.btn-success:hover,
+button.btn-success:hover,
+.btn-service-product:hover,
+.add_roomtype_product:hover,
+.select_room_service:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+}
+
+/* ---- newsletter / generic fallback ---- */
+.newsletter-btn {
   background: var(--hc-red);
   color: #fff;
   border: 1px solid var(--hc-red);
@@ -1096,8 +1206,6 @@ button[type="submit"].btn-primary {
   padding: 12px 28px;
   font-weight: 600;
 }
-.btn-primary:hover,
-.exclusive:hover,
 .newsletter-btn:hover { background: #a3060f; border-color: #a3060f; }
 
 /* ------------------------------------------------------------ testimonials (legacy — kept for any residual references) */
@@ -1869,3 +1977,602 @@ body.product .header-rmsearch-container,
 body.product .header-rmsearch-wrapper {
   display: none !important;
 }
+
+/* ============================================================
+   PRODUCT PAGE — booking widget (Hotels.com style)
+   ============================================================ */
+
+/* Outer card */
+body.product .booking-form.card,
+body.product .pb-right-column .booking-form {
+  background: #fff !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04) !important;
+  padding: 22px 24px !important;
+  font-family: var(--hc-font);
+}
+
+/* Hide "HOTEL LOCATION" block — keeps widget focused on booking */
+body.product .booking-form .htl_location_block {
+  display: none !important;
+}
+
+/* Section labels */
+body.product .booking-form .control-label {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  margin: 0 0 6px !important;
+  display: block;
+}
+
+/* Date range input — clean outlined style */
+body.product .booking-form #room_date_range {
+  width: 100% !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px 10px 38px !important;
+  background-color: #fff !important;
+  color: var(--hc-text) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: border-color .12s ease;
+}
+body.product .booking-form #room_date_range:hover {
+  border-color: var(--hc-navy) !important;
+}
+
+/* Guests button */
+body.product .booking-form .booking_guest_occupancy {
+  width: 100% !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
+  background: #fff !important;
+  color: var(--hc-text) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transition: border-color .12s ease;
+}
+body.product .booking-form .booking_guest_occupancy:hover {
+  border-color: var(--hc-navy) !important;
+}
+
+/* Horizontal separators — lighten them */
+body.product .booking-form .separator-hr-mg-10 {
+  border-color: var(--hc-border) !important;
+  margin: 14px 0 !important;
+}
+
+/* Price description block — Room Price / Extra Services row */
+body.product .booking-form .price_desc_block .control-label {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: var(--hc-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  margin-bottom: 4px !important;
+}
+body.product .booking-form .price_desc_block p {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+  margin: 0 !important;
+}
+body.product .booking-form .price_desc_block .plus-sign {
+  color: var(--hc-text-muted) !important;
+  font-weight: 400 !important;
+}
+/* Extra services price — override the blue */
+body.product .booking-form .extra_demands_price_block {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+}
+
+/* Total row */
+body.product .booking-form #booking_action_block .total_price_block.col-xs-7 {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+body.product .booking-form #booking_action_block .total_price_block.col-xs-7 .control-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text-muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  margin-bottom: 2px !important;
+}
+body.product .booking-form #booking_action_block .total_price_block.col-xs-7 p {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: var(--hc-text) !important;
+  margin: 0 !important;
+  line-height: 1.15;
+}
+
+/* Rooms-left urgency badge */
+body.product .booking-form .num_quantity_alert {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding-right: 0 !important;
+}
+body.product .booking-form .num_quantity_alert {
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--hc-red) !important;
+}
+body.product .booking-form .num_searched_avail_rooms {
+  display: inline !important;
+  background: none !important;
+  color: inherit !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+}
+
+/* "Book Now" button — navy pill
+   Cascade-hardened: max-specificity ID + class chain + all !important
+   Overrides any .exclusive, .btn-success, .btn-default, inline-style
+   gradient or background-image that might survive from global.css /
+   product.css / HotelReservationFront.css                              */
+body.product .booking-form .book_now_submit,
+body.product .booking-form #add_to_cart .exclusive,
+#booking_action_block #add_to_cart button.book_now_submit,
+#booking_action_block #add_to_cart button.exclusive {
+  display: block !important;
+  width: 100% !important;
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  border: 2px solid var(--hc-navy) !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  padding: 14px 20px !important;
+  border-radius: 999px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: background .12s ease, transform .08s ease;
+  cursor: pointer;
+}
+body.product .booking-form .book_now_submit:hover,
+body.product .booking-form #add_to_cart .exclusive:hover,
+#booking_action_block #add_to_cart button.book_now_submit:hover,
+#booking_action_block #add_to_cart button.exclusive:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  background-image: none !important;
+  border-color: var(--hc-navy-2) !important;
+  transform: translateY(-1px);
+}
+body.product .booking-form .book_now_submit:active,
+body.product .booking-form #add_to_cart .exclusive:active,
+#booking_action_block #add_to_cart button.book_now_submit:active,
+#booking_action_block #add_to_cart button.exclusive:active {
+  transform: translateY(0);
+}
+
+/* #add_to_cart wrapper — remove default paragraph margin */
+body.product .booking-form #add_to_cart {
+  margin-top: 16px !important;
+  margin-bottom: 0 !important;
+}
+
+/* "You will not be charged yet" note under button */
+body.product .booking-form #add_to_cart::after {
+  content: "You will not be charged yet";
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  color: var(--hc-text-muted);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+/* Sticky right column on desktop.
+   top value = product_wrapper.getBoundingClientRect().top = 77px (header 61px + 16px gap).
+   Using 77px aligns the booking card top edge with the gallery card top edge. */
+@media (min-width: 992px) {
+  body.product .pb-right-column {
+    position: sticky !important;
+    top: 77px !important;
+    align-self: flex-start !important;
+  }
+}
+
+/* ============================================================
+   END PRODUCT PAGE — booking widget
+   ============================================================ */
+
+/* ============================================================
+   CART DROPDOWN (#header .cart_block)
+   Issue 2 — was dark #484848; restyle to white card
+   ============================================================ */
+
+/* Override the dark background set in blockcart.css */
+#header .cart_block {
+  background: #fff !important;
+  color: var(--hc-text) !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .15) !important;
+  overflow: hidden !important;
+}
+
+/* All text inside the cart block should be dark navy */
+#header .cart_block,
+#header .cart_block a,
+#header .cart_block .price,
+#header .cart_block .product_info_label,
+#header .cart_block .product_info_data,
+#header .cart_block .product-name,
+#header .cart_block .product-name a {
+  color: var(--hc-text) !important;
+}
+
+/* Cart row separators — subtle on white background */
+#header .cart_block dt,
+#header .cart_block dt.first_item {
+  background: none !important;
+  border-bottom: 1px solid var(--hc-border) !important;
+}
+
+/* Cart prices section — light background on white */
+#header .cart_block .cart-prices {
+  background: #f8f9fa !important;
+  border-top: 1px solid var(--hc-border) !important;
+}
+
+/* Cart-buttons section — white, no dark background */
+#header .cart_block .cart-buttons {
+  background: #fff !important;
+  padding: 12px 16px 14px !important;
+}
+
+/* "Check out >" button — navy full-width pill */
+#header .cart_block .cart-buttons a#button_order_cart {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: var(--hc-navy) !important;
+  background-image: none !important;
+  border: 2px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+  padding: 10px 20px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: background .12s ease;
+}
+#header .cart_block .cart-buttons a#button_order_cart span {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  padding: 0 !important;
+}
+#header .cart_block .cart-buttons a#button_order_cart:hover,
+#header .cart_block .cart-buttons a#button_order_cart:hover span {
+  background: var(--hc-navy-2) !important;
+  background-image: none !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+}
+/* Hide the chevron icon in the cart checkout button — keep it clean */
+#header .cart_block .cart-buttons a#button_order_cart i.icon-chevron-right {
+  display: none !important;
+}
+
+/* ============================================================
+   CART TOOLTIP (Issue 4)
+   The "View my booking cart" text is a native HTML title=
+   attribute on the <a> — it renders as a browser OS tooltip,
+   not CSS-controllable. No action needed; logged as expected.
+   ============================================================ */
+
+/* ============================================================
+   "ITEM ADDED TO CART" MODAL (layer_cart — Issue 3)
+   Continue browsing  →  outlined navy pill
+   Proceed to checkout →  solid navy pill
+   ============================================================ */
+
+/* Continue browsing — outlined navy */
+#layer_cart .button-container span.continue,
+#layer_cart .button-container span.continue.btn,
+#layer_cart .button-container .exclusive-medium.continue {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: #fff !important;
+  background-image: none !important;
+  border: 2px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  color: var(--hc-navy) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 10px 20px !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  margin-bottom: 10px !important;
+  transition: background .12s ease, color .12s ease;
+  box-sizing: border-box !important;
+}
+#layer_cart .button-container span.continue:hover {
+  background: var(--hc-navy) !important;
+  color: #fff !important;
+}
+#layer_cart .button-container span.continue span,
+#layer_cart .button-container span.continue i {
+  color: inherit !important;
+}
+
+/* Proceed to checkout — solid navy pill */
+#layer_cart .button-container a.button.button-medium,
+#layer_cart .button-container a.btn.button.button-medium {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  background: var(--hc-navy) !important;
+  background-image: none !important;
+  border: 2px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  padding: 10px 20px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  transition: background .12s ease;
+  box-sizing: border-box !important;
+}
+#layer_cart .button-container a.button.button-medium:hover {
+  background: var(--hc-navy-2) !important;
+  background-image: none !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+}
+#layer_cart .button-container a.button.button-medium span {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 0 !important;
+}
+/* Keep but dim the chevron icon */
+#layer_cart .button-container a.button.button-medium i.icon-chevron-right,
+#layer_cart .button-container span.continue i.icon-chevron-left {
+  opacity: 0.7;
+  font-size: 12px !important;
+}
+
+/* ============================================================
+   FIX: "button in button" on span.continue
+   The outer span.continue gets our outlined pill.
+   The inner <span> (from QloApps template) inherits Bootstrap
+   .btn-default styles (bg #f7f7f7, border, padding).
+   Reset all descendants to transparent/none so the pill is
+   visually clean with no nested button look.
+   ============================================================ */
+#layer_cart .button-container span.continue *,
+#layer_cart .button-container .exclusive-medium.continue * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font: inherit !important;
+  border-radius: 0 !important;
+}
+
+/* ============================================================
+   MODIFY SEARCH button — secondary outlined pill
+   Actual selector: .modify_roomtype_search_btn (confirmed via DevTools)
+   Already covered by aggregator above; explicitly override
+   Bootstrap .btn-default styles to ensure pill wins.
+   ============================================================ */
+.header-rmsearch-details-wrapper .modify_roomtype_search_btn,
+.header-rmsearch-details-wrapper button.modify_roomtype_search_btn {
+  background: #fff !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  color: var(--hc-navy) !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  font-family: var(--hc-font) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  transition: background .12s ease, color .12s ease;
+}
+.header-rmsearch-details-wrapper .modify_roomtype_search_btn:hover,
+.header-rmsearch-details-wrapper button.modify_roomtype_search_btn:hover {
+  background: rgba(0, 26, 61, 0.05) !important;
+  background-color: rgba(0, 26, 61, 0.05) !important;
+  color: var(--hc-navy) !important;
+}
+
+/* ============================================================
+   Z-INDEX STACK — prevent modify-search strip from covering modals
+   Current computed: .header-rmsearch-details-wrapper z-index: 1
+   (already low; but legacy module CSS could raise it — pin it to 5)
+   ============================================================ */
+.header-rmsearch-details-wrapper {
+  z-index: 5 !important;
+  position: relative;
+}
+
+/* Hide the redundant search strip on product pages only.
+   On search-results / category pages it still serves as a breadcrumb. */
+body.product .header-rmsearch-details-wrapper {
+  display: none !important;
+}
+
+/* Cart dropdown and added-to-cart modal sit above the strip */
+#layer_cart {
+  z-index: 10000 !important;
+}
+#header .cart_block,
+.cart_block {
+  z-index: 10000 !important;
+}
+/* Bootstrap / custom modals and fancybox lightbox above everything */
+.modal {
+  z-index: 10001 !important;
+}
+.modal-backdrop {
+  z-index: 10000 !important;
+}
+.fancybox-overlay,
+.fancybox-wrap {
+  z-index: 10002 !important;
+}
+
+/* ============================================================
+   END — v54 additions
+   ============================================================ */
+
+/* ============================================================
+   v56 — header nav: kill text-shadow and decorative separator borders
+   ============================================================ */
+
+/* Kill text-shadow on cart link and badge.
+   blockcart.css uses .shopping_cart > a:first-child (higher specificity),
+   so we match that to override it. The badge ring (border: 2px solid) is
+   intentional and not touched here. */
+.shopping_cart > a:first-child,
+.shopping_cart > a:first-child span,
+.shopping_cart .ajax_cart_quantity,
+.shopping_cart .ajax_cart_total,
+.shopping_cart .ajax_cart_no_product {
+  text-shadow: none !important;
+}
+
+/* Kill legacy text-shadow on any remaining header-top text/icons */
+.header-top,
+.header-top *,
+#header .header-top,
+#header .header-top * {
+  text-shadow: none !important;
+}
+
+/* Kill decorative separator borders on header nav items and links.
+   Scoped to navigation elements only — excludes the cart badge ring,
+   the cart dropdown block, and checkout buttons. */
+.header-top .hc-nav__item,
+.header-top .header_user_info,
+.header-top .header_user_info > a,
+.header-top .shopping_cart > a {
+  border-left: none !important;
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* ============================================================
+   END — v56 additions
+   ============================================================ */
+
+/* ============================================================
+   v57 — Change 1: Room information flat section (no tabs)
+   ============================================================ */
+
+/* Outer card wrapper replacing the old tab-pane */
+.hc-room-info {
+  background: #fff;
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+}
+
+/* Section heading — sans-serif 22px/700, NOT the display serif used for hero */
+.hc-room-info__heading {
+  font-family: var(--hc-font);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0 0 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Sub-section headings (Max Capacity, Bed Types, Room Features, etc.) */
+.hc-room-info .room_info_heading span {
+  font-family: var(--hc-font) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+/* Spacing between info sections */
+.hc-room-info .info_margin_div {
+  margin-bottom: 20px;
+}
+.hc-room-info .info_margin_div:last-child {
+  margin-bottom: 0;
+}
+
+/* Hide the legacy nav-tabs chrome (belt-and-braces in case any residual markup appears) */
+.product_description_tabs,
+.product_description_tabs_contents {
+  display: none !important;
+}
+
+/* ============================================================
+   v57 — Change 2: Standardize outer card border-radius to 12px
+   Standard: var(--hc-radius) = 12px for ALL outer card containers.
+   — Gallery card wrapper (.room_type_img_containter): 4px → 12px
+   — Room info card (.hc-room-info): already 12px (above)
+   — Service products outer card: 4px → 12px
+   — Booking widget: 16px → 12px
+   — Additional facilities card (.room_demands_container): 4px → 12px
+   ============================================================ */
+
+/* Gallery outer wrapper */
+body.product .room_type_img_containter {
+  border-radius: 12px !important;
+}
+
+/* Booking widget — drop from 16px → 12px */
+body.product .booking-form.card,
+body.product .pb-right-column .booking-form {
+  border-radius: 12px !important;
+}
+
+/* Service products outer card */
+body.product #service_products_cont .card {
+  border-radius: 12px !important;
+}
+
+/* Additional facilities card */
+body.product .room_demands_container {
+  border-radius: 12px !important;
+}
+
+/* ============================================================
+   END — v57 additions
+   ============================================================ */
