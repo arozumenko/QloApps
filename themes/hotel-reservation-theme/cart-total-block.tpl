@@ -22,6 +22,7 @@
 
 
 <div class="col-sm-12 card cart_total_detail_block">
+    <h3 class="cart_total_detail_heading">{l s='Price details'}</h3>
     {if $total_rooms_wt + $total_extra_demands_wt + $total_additional_services_wt + $total_additional_services_auto_add_wt}
         <p>
             <span>

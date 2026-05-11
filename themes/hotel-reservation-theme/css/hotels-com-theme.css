@@ -2668,3 +2668,210 @@ body.order-opc .cart_total_detail_block {
 /* ============================================================
    END — v60 CHECKOUT card baseline
    ============================================================ */
+
+/* ============================================================
+   CHECKOUT rooms summary card — v61 / TASK-3
+   Scoped entirely to body.order-opc.
+   Cascade targets: order-opc.css ~199-202 (.room-type-feature)
+   and ~226 (.room_duration_block).
+   ============================================================ */
+
+/* ------ Amenity pills ----------------------------------------
+   The icon is an <img> of form-ok-circle.svg (a green SVG).
+   We neutralise the green by inverting it to a near-navy tone
+   via CSS filter, and restyle the pill itself as a border chip.
+   ------------------------------------------------------------ */
+body.order-opc .room-type-features {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin: 8px 0 12px !important;
+}
+body.order-opc .room-type-feature {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #fff !important;
+  border: 1px solid var(--hc-border) !important;
+  color: var(--hc-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 5px 12px !important;
+  border-radius: var(--hc-radius-pill) !important;
+  line-height: 1.2 !important;
+}
+/* Recolor the green SVG check icon to --hc-navy using CSS filter.
+   filter values computed to approximate #001a3d from white base:
+   invert(1) sepia(1) saturate(10) hue-rotate(190deg) brightness(0.25) */
+body.order-opc .room-type-feature img {
+  width: 14px !important;
+  height: 14px !important;
+  filter: invert(8%) sepia(82%) saturate(2000%) hue-rotate(205deg) brightness(70%) contrast(110%) !important;
+  flex-shrink: 0 !important;
+}
+
+/* ------ Date strip (CHECK IN / CHECK OUT / OCCUPANCY) --------
+   Legacy: background-color: #D8EDFF (rgb(216,237,255)).
+   Replace with design-system neutral.
+   ------------------------------------------------------------ */
+body.order-opc .room_duration_block {
+  background-color: #f5f5f5 !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  margin: 12px 0 0 !important;
+}
+body.order-opc .room_duration_block .room_duration_block_head {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text-muted) !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 2px !important;
+}
+body.order-opc .room_duration_block .room_duration_block_value {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--hc-text) !important;
+  margin: 0 !important;
+}
+
+/* ------ Room thumbnail ----------------------------------------
+   product-img-block holds the <img class="img-responsive">.
+   The parent <p> clips it, so set overflow hidden there too.
+   ------------------------------------------------------------ */
+body.order-opc .product-img-block p:first-child {
+  overflow: hidden !important;
+  border-radius: var(--hc-radius) !important;
+  margin: 0 0 8px !important;
+}
+body.order-opc .product-img-block .img-responsive {
+  border-radius: var(--hc-radius) !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+/* ------ Remove link ------------------------------------------
+   Was navy (rgb(0,38,107)). Soften to --hc-text-muted.
+   ------------------------------------------------------------ */
+body.order-opc .cart_room_delete,
+body.order-opc .room_remove_block a {
+  color: var(--hc-text-muted) !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+body.order-opc .cart_room_delete:hover,
+body.order-opc .room_remove_block a:hover {
+  color: var(--hc-navy) !important;
+  text-decoration: none !important;
+}
+body.order-opc .cart_room_delete .icon-trash,
+body.order-opc .cart_room_delete i {
+  font-size: 13px !important;
+}
+
+/* ------ Hotel location line ----------------------------------
+   Already muted grey (rgb(119,119,119)); align icon+text.
+   ------------------------------------------------------------ */
+body.order-opc .hotel-location {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: var(--hc-text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+body.order-opc .hotel-location i,
+body.order-opc .hotel-location .icon-map-marker {
+  color: var(--hc-text-muted) !important;
+  font-size: 13px !important;
+  flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   END — v61 CHECKOUT rooms summary card
+   ============================================================ */
+
+/* ============================================================
+   CHECKOUT price details card — v62 / TASK-4
+   Scoped entirely to body.order-opc.
+   Cascade hazard: order-opc.css:458 hardcodes #003AEF on
+   .cart_final_total_block .cart_total_values — defeated via
+   body.order-opc #order-opc selector prefix.
+   ============================================================ */
+
+/* Heading ----------------------------------------------------- */
+body.order-opc .cart_total_detail_heading {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
+  font-family: var(--hc-font) !important;
+}
+
+/* Price rows — flex label / value layout ---------------------- */
+body.order-opc .cart_total_detail_block p {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  margin: 0 0 8px !important;
+  font-size: 14px !important;
+  font-family: var(--hc-font) !important;
+}
+
+/* Label (first span) — muted */
+body.order-opc .cart_total_detail_block p > span:first-child {
+  color: var(--hc-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Value (cart_total_values span) — right-aligned */
+body.order-opc .cart_total_detail_block .cart_total_values {
+  color: var(--hc-text) !important;
+  font-weight: 600 !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+/* <hr> dividers inside the card ------------------------------ */
+body.order-opc .cart_total_detail_block hr {
+  border: none !important;
+  border-top: 1px solid var(--hc-border) !important;
+  margin: 12px 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+
+/* Total row — emphasized, with top separator ---------------- */
+body.order-opc .cart_total_detail_block .cart_final_total_block {
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--hc-border) !important;
+  margin-bottom: 0 !important;
+}
+
+/* Total label (first span in final total row) */
+body.order-opc .cart_total_detail_block .cart_final_total_block > span:first-child {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+}
+
+/* Total amount value — override legacy #003AEF hardcode ------- */
+/* Note: body#order-opc because the body element itself carries id="order-opc";
+   using body.order-opc #order-opc would look for a *descendant* #order-opc
+   which does not exist (body cannot be a descendant of itself). */
+body#order-opc .cart_total_detail_block .cart_final_total_block > .cart_total_values {
+  color: var(--hc-navy) !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+}
+
+/* ============================================================
+   END — v62 CHECKOUT price details card
+   ============================================================ */
