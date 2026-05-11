@@ -2584,3 +2584,87 @@ body.product .room_demands_container {
 /* ============================================================
    END — v57 additions
    ============================================================ */
+
+/* ============================================================
+   CHECKOUT (order-opc) — card baseline  [v60 / TASK-2]
+   Scoped entirely to body.order-opc — zero bleed onto other pages.
+   Legacy order-opc.css uses #order-opc (ID) selectors; these
+   body.order-opc (class) selectors are equal specificity but come
+   later in the cascade, so !important is only used where a legacy
+   rule also carries !important.
+   ============================================================ */
+
+/* Page wrapper — neutralise the #FAFAFA background set by
+   .columns-container in order-opc.css */
+body.order-opc .columns-container,
+body.order-opc #wrapper,
+body.order-opc #columns {
+  background: transparent !important;
+}
+
+/* All card-like containers on this page ------------------- */
+body.order-opc .card,
+body.order-opc .cart_total_detail_block {
+  background: #fff !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: var(--hc-radius) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04) !important;
+  margin-bottom: 16px !important;
+}
+
+/* Card headers -------------------------------------------- */
+body.order-opc .card-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--hc-border) !important;
+  padding: 16px 20px !important;
+  font-family: var(--hc-font) !important;
+}
+
+/* Heading text inside card-headers (h1–h5, anchor, span, strong) */
+body.order-opc .card-header h1,
+body.order-opc .card-header h2,
+body.order-opc .card-header h3,
+body.order-opc .card-header h4,
+body.order-opc .card-header h5,
+body.order-opc .card-header a,
+body.order-opc .card-header > span,
+body.order-opc .card-header > strong {
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: var(--hc-text) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  font-family: var(--hc-font) !important;
+}
+
+/* Card body padding --------------------------------------- */
+/* The OPC accordion puts content directly in .opc-collapse
+   (an open .opc-collapse acts as the card-body) and also in
+   a nested .card-body inside it.  Give the outer layer a base
+   padding; zero the inner .card-body to avoid doubling. */
+body.order-opc .opc-collapse {
+  padding: 20px !important;
+}
+body.order-opc .opc-collapse > .card-body {
+  padding: 0 !important;
+}
+/* For any .card-body that sits outside an .opc-collapse */
+body.order-opc .card-body {
+  padding: 20px !important;
+}
+
+/* Closed accordion panels — no padding when content is hidden */
+body.order-opc .opc-collapse.collapse {
+  padding: 0 !important;
+}
+
+/* The .cart_total_detail_block card body padding */
+body.order-opc .cart_total_detail_block {
+  padding: 20px !important;
+}
+
+/* ============================================================
+   END — v60 CHECKOUT card baseline
+   ============================================================ */
