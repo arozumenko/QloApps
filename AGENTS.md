@@ -8,6 +8,8 @@ QloApps is an open-source hotel reservation and property management platform. It
 
 This document provides guidance for AI coding agents contributing to the QloApps project. It defines conventions, safety rules, and workflows to ensure consistent and secure code generation.
 
+> **This fork (ArtemRozumenko/QloHotels):** the rest of this document is the upstream Qloapps guidance and still applies. Fork-specific deviations — Docker dev environment, Azure DevOps work tracking, MCP tooling, and a small committed patch to `controllers/admin/AdminLoginController.php` — are documented in the **"This Fork"** section near the bottom. Read both.
+
 ## Technology Stack
 
 - **Language:** PHP 8.1–8.4 (backend), Smarty 3.x (templates), JavaScript/jQuery (frontend)
@@ -218,8 +220,77 @@ After making changes:
 
 ---
 
+## This Fork: ArtemRozumenko/QloHotels
+
+This section captures workflow choices that apply only to this fork, not to upstream Qloapps. Everything above remains authoritative; this section adds and overrides only where explicitly stated.
+
+### Local development environment
+
+The fork is set up to run end-to-end on Docker — no host PHP/MySQL required.
+
+```bash
+docker compose up -d
+```
+
+- Front office: http://localhost:8080/
+- Back office: http://localhost:8080/admin/  (login: `admin@qloapps.local` / `admin1234`)
+- MySQL from host: `localhost:3307`, user `root`, password `qloapps`, db `qloapps`. Inside the web container, the host is `db`.
+- The repo is bind-mounted to `/var/www/html`, so edits are live.
+
+`docker-compose.yml`, `docker/`, `.dockerignore`, `.mcp.json`, and `CLAUDE.md` live at the repo root but are **kept out of git via `.git/info/exclude`** — not `.gitignore`, which is identical to upstream.
+
+### Committed local patch in `controllers/admin/AdminLoginController.php`
+
+Commit `246fb93fa` removes two production-only security gates from `AdminLoginController.php`:
+
+1. The auto-rename of `admin/` → `admin<random>/` on every visit to `/admin/`.
+2. The check that blocks back-office login when an `install/` directory exists.
+
+Both are intentional so the Docker dev workflow can use `/admin/` as a stable URL while `install/` stays tracked in git. **Do not revert this patch or restore upstream behavior in this file without explicit approval.** Before submitting any PR that touches this file upstream, revert the patch first.
+
+### Git remotes
+
+- `origin` → `git@ssh.dev.azure.com:v3/ArtemRozumenko/QloHotels/QloHotels` (primary; PRs and boards live here)
+- `upstream` → `git@github.com:Qloapps/QloApps.git` (read-only sync of Webkul/Qloapps)
+
+`git push` / `git pull` default to Azure DevOps. Pull upstream with `git fetch upstream && git merge upstream/develop`.
+
+### Work tracking
+
+- **Work items live in Azure DevOps**, project [QloHotels](https://dev.azure.com/ArtemRozumenko/QloHotels) — *not* in GitHub issues.
+- Process template: **Agile**. Work-item types: `Bug` (broken behavior) and `User Story` (features/enhancements).
+- Initial backlog (IDs 232–251) was imported from upstream GitHub issues and is tagged `github-import` for filterability.
+- When implementing a change linked to a work item, reference the ADO ID in commits and PRs (e.g. `Refs AB#237`).
+
+### MCP & Skills
+
+The Azure DevOps MCP server is registered via `.mcp.json` at the repo root (org `ArtemRozumenko`, browser-popup auth). Tools surface as `mcp__ado__*` after Claude Code is restarted following MCP config changes.
+
+Five workflow skills under `.claude/skills/` (migrated from `microsoft/azure-devops-skills`):
+
+| Skill | Purpose |
+|---|---|
+| `boards-my-work` | List work items assigned to the user, grouped by type, sorted by recently changed |
+| `boards-work-item-summary` | Summarize a single work item with links and comments |
+| `pipelines-build-summary` | Recent builds, status, failed-step logs, changes per build |
+| `security-alert-review` | Advanced Security alerts (deps, secrets, code scanning) |
+| `work-iterations` | List/create/assign iterations for projects and teams |
+
+Prefer these skills over ad-hoc MCP tool use — they encode "ask once for project/team, fall back to listing" guards that avoid unnecessary calls.
+
+### Override of upstream "Agents must not" rules
+
+The upstream rules forbid agents from running git commands or modifying core files automatically. In this fork:
+
+- Routine **read-only** git commands (`status`, `diff`, `log`, `branch`, `remote -v`) may be run without asking.
+- **Write** git operations (`commit`, `push`, `merge`, `rebase`, `reset`, branch creation/deletion) still require explicit user approval before being executed.
+- Modifying core files is allowed for fork-specific work (e.g., the AdminLoginController patch), but every such change should be called out in the response so the user can decide whether it should also be sent upstream.
+
+---
+
 **Resources:**
-- Documentation: https://docs.qloapps.com
-- Forum: https://forums.qloapps.com
-- GitHub: https://github.com/Qloapps/QloApps
-- Security Issues: support@qloapps.com
+- Fork (primary): https://dev.azure.com/ArtemRozumenko/QloHotels
+- Upstream Documentation: https://docs.qloapps.com
+- Upstream Forum: https://forums.qloapps.com
+- Upstream GitHub: https://github.com/Qloapps/QloApps
+- Security Issues (upstream): support@qloapps.com
