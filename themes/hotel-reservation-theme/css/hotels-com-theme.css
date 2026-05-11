@@ -2700,13 +2700,25 @@ body.order-opc .room-type-feature {
   border-radius: var(--hc-radius-pill) !important;
   line-height: 1.2 !important;
 }
-/* Recolor the green SVG check icon to --hc-navy using CSS filter.
-   filter values computed to approximate #001a3d from white base:
-   invert(1) sepia(1) saturate(10) hue-rotate(190deg) brightness(0.25) */
-body.order-opc .room-type-feature img {
+/* Hide the green SVG icon — filter math is fragile for this source hue
+   (produces purple/lavender, not navy). Use a CSS pseudo-element instead. */
+body.order-opc .room-type-feature img,
+body.order-opc .room-type-feature .form-ok-circle {
+  display: none !important;
+}
+/* Inject a navy check mark via ::before pseudo-element */
+body.order-opc .room-type-feature::before {
+  content: "\2713";
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   width: 14px !important;
   height: 14px !important;
-  filter: invert(8%) sepia(82%) saturate(2000%) hue-rotate(205deg) brightness(70%) contrast(110%) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: var(--hc-navy) !important;
+  margin-right: 4px !important;
+  line-height: 1 !important;
   flex-shrink: 0 !important;
 }
 
@@ -2862,14 +2874,14 @@ body.order-opc .cart_total_detail_block .cart_final_total_block > span:first-chi
   color: var(--hc-text) !important;
 }
 
-/* Total amount value — override legacy #003AEF hardcode ------- */
+/* Total amount value — override legacy #003AEF hardcode and 28px size ------- */
 /* Note: body#order-opc because the body element itself carries id="order-opc";
    using body.order-opc #order-opc would look for a *descendant* #order-opc
    which does not exist (body cannot be a descendant of itself). */
 body#order-opc .cart_total_detail_block .cart_final_total_block > .cart_total_values {
   color: var(--hc-navy) !important;
   font-weight: 700 !important;
-  font-size: 18px !important;
+  font-size: 20px !important;
 }
 
 /* ============================================================
