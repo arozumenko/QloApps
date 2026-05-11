@@ -1955,26 +1955,34 @@ body.product .room_type_img_containter #image-block-cont {
    END PRODUCT PAGE — image gallery
    ============================================================ */
 
-/* PRODUCT PAGE — header override */
-body.product #header {
+/* PRODUCT PAGE / OPC — header override */
+body.product #header,
+body.order-opc #header {
   height: auto !important;
   min-height: auto !important;
   max-height: none !important;
   background-image: none !important;
 }
-body.product #header::before {
+body.product #header::before,
+body.order-opc #header::before {
   display: none !important;
 }
 /* The .header-hotel-name title belongs only on the homepage hero */
-body.product .header-hotel-name {
+body.product .header-hotel-name,
+body.order-opc .header-hotel-name {
   display: none !important;
 }
-/* The search panel inside .header-top inflates height on product page —
-   hide it. The modify-search strip is rendered outside .header-top
-   (via displayAfterHookTop hook) so it is unaffected. */
+/* The search panel inside .header-top inflates height on product/OPC pages —
+   hide it. On product pages the modify-search strip is rendered outside
+   .header-top (via displayAfterHookTop hook) so it is unaffected.
+   On the OPC page the modify-search details strip is also irrelevant. */
 body.product .header-top .hc-search-form,
 body.product .header-rmsearch-container,
-body.product .header-rmsearch-wrapper {
+body.product .header-rmsearch-wrapper,
+body.order-opc .header-top .hc-search-form,
+body.order-opc .header-rmsearch-container,
+body.order-opc .header-rmsearch-wrapper,
+body.order-opc .header-rmsearch-details-wrapper {
   display: none !important;
 }
 
