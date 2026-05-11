@@ -1100,7 +1100,7 @@ button[type="submit"].btn-primary {
 .exclusive:hover,
 .newsletter-btn:hover { background: #a3060f; border-color: #a3060f; }
 
-/* ------------------------------------------------------------ testimonials */
+/* ------------------------------------------------------------ testimonials (legacy — kept for any residual references) */
 .testimonialContentContainer {
   background: #fff;
   border-radius: var(--hc-radius);
@@ -1111,6 +1111,214 @@ button[type="submit"].btn-primary {
 .testimonialContentText { color: var(--hc-text); line-height: 1.6; font-size: 15px; }
 .testimonialPersonName { color: var(--hc-text); font-weight: 700; }
 .testimonialPersonDesig { color: var(--hc-text-muted); font-size: 13px; }
+
+/* ------------------------------------------------------------ hc-reviews (Hotels.com layout) */
+#hotelTestimonialBlock.hc-reviews { padding: 40px 16px 0; }
+
+.hc-reviews__heading {
+  font-family: var(--hc-font);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.hc-reviews__layout {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* ---- aggregate left column ---- */
+.hc-reviews__aggregate {
+  flex: 0 0 240px;
+  min-width: 200px;
+}
+
+.hc-reviews__score {
+  margin: 0 0 6px;
+  line-height: 1;
+}
+
+.hc-reviews__score-big {
+  font-size: 52px;
+  font-weight: 700;
+  color: #2C8A4A;
+  font-family: var(--hc-font);
+  letter-spacing: -0.03em;
+}
+
+.hc-reviews__score-denom {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2C8A4A;
+  font-family: var(--hc-font);
+}
+
+.hc-reviews__caption {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0 0 4px;
+}
+
+.hc-reviews__count {
+  font-size: 13px;
+  color: var(--hc-text-muted);
+  margin: 0 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hc-reviews__info {
+  font-size: 13px;
+  color: var(--hc-text-faint);
+}
+
+/* subcategory row */
+.hc-reviews__subs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.hc-reviews__subs li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px 0 0;
+  margin: 0 20px 0 0;
+  border-right: 1px solid var(--hc-border);
+}
+
+.hc-reviews__subs li:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+.hc-reviews__sub-score {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hc-text);
+  line-height: 1.2;
+}
+
+.hc-reviews__sub-label {
+  font-size: 12px;
+  color: var(--hc-text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+/* ---- right card grid ---- */
+.hc-reviews__cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  min-width: 0;
+}
+
+.hc-reviews__card {
+  background: #fff;
+  border: 1px solid var(--hc-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hc-reviews__card-rating {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0;
+}
+
+.hc-reviews__card-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--hc-text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hc-reviews__card--expanded .hc-reviews__card-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.hc-reviews__card--expanded .hc-reviews__card-seemore {
+  display: none;
+}
+
+.hc-reviews__card-seemore {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hc-text);
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 0;
+  align-self: flex-start;
+}
+
+.hc-reviews__card-seemore:hover {
+  color: var(--hc-navy-2);
+  text-decoration: none;
+}
+
+.hc-reviews__card-author {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: auto 0 0;
+  padding-top: 8px;
+}
+
+.hc-reviews__card-verified {
+  font-size: 12px;
+  color: var(--hc-text-muted);
+  margin: 0;
+}
+
+/* suppress owl-carousel remnants inside hc-reviews */
+#hotelTestimonialBlock.hc-reviews .owl-carousel,
+#hotelTestimonialBlock.hc-reviews .owl-stage-outer,
+#hotelTestimonialBlock.hc-reviews .owl-nav,
+#hotelTestimonialBlock.hc-reviews .owl-dots { display: none !important; }
+
+/* ---- responsive ---- */
+@media (max-width: 900px) {
+  .hc-reviews__layout {
+    flex-direction: column;
+    gap: 28px;
+  }
+  .hc-reviews__aggregate {
+    flex: none;
+    width: 100%;
+  }
+  .hc-reviews__subs {
+    gap: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .hc-reviews__cards {
+    grid-template-columns: 1fr;
+  }
+  .hc-reviews__score-big { font-size: 42px; }
+}
 
 /* ------------------------------------------------------------ footer */
 .footer-container,
@@ -1194,6 +1402,143 @@ button[type="submit"].btn-primary {
   padding: 18px 0;
   font-size: 13px;
   border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+/* ============================================================ #hotelInteriorBlock
+   Explore The Interiors — hc-themed static grid (replaces owl-carousel).
+   Matches container width, heading typography, and card style of Amenities/Rooms.
+   ============================================================================ */
+
+#hotelInteriorBlock {
+  width: min(1320px, 100vw);
+  margin-left: calc(50% - min(660px, 50vw));
+  margin-right: 0;
+  padding: 40px clamp(16px, calc(50vw - 640px), 80px) 40px;
+  box-sizing: border-box;
+}
+
+/* Kill owl-carousel residual styles defensively (JS init no-ops since the
+   .owl-carousel element is absent in the override template, but belt-and-braces) */
+#hotelInteriorBlock .owl-carousel,
+#hotelInteriorBlock .owl-theme,
+#hotelInteriorBlock .owl-stage-outer,
+#hotelInteriorBlock .owl-nav,
+#hotelInteriorBlock .owl-dots {
+  display: contents !important;
+}
+#hotelInteriorBlock .htlInterior-owlCarousel {
+  background: transparent !important;
+}
+
+/* Heading — match Rooms/Amenities: left-aligned, DM Serif Display 32px */
+#hotelInteriorBlock .home_block_desc_wrapper > div {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-left: 0 !important;
+}
+#hotelInteriorBlock .home_block_heading {
+  font-family: var(--hc-font-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--hc-text);
+  text-align: left;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+#hotelInteriorBlock .home_block_description {
+  font-size: 15px;
+  color: var(--hc-text-muted);
+  text-align: left;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+#hotelInteriorBlock .home_block_desc_line,
+#hotelInteriorBlock .home_block_seperator { display: none; }
+
+/* 4-up CSS grid */
+#hotelInteriorBlock .hc-interior-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 0;
+}
+@media (max-width: 991px) {
+  #hotelInteriorBlock .hc-interior-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575px) {
+  #hotelInteriorBlock .hc-interior-grid { grid-template-columns: 1fr; }
+}
+
+/* Image card shell — matches Rooms card: white, 12px radius, subtle shadow, lift on hover */
+#hotelInteriorBlock .interiorbox {
+  display: block;
+  position: relative;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+  transition: transform .18s ease, box-shadow .18s ease;
+  text-decoration: none;
+  aspect-ratio: 4 / 3;
+}
+#hotelInteriorBlock .interiorbox:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .14);
+}
+
+/* Inner wrapper fills card fully so the image fills the aspect-ratio box */
+#hotelInteriorBlock .interiorboxInner {
+  width: 100%;
+  height: 100%;
+}
+#hotelInteriorBlock .interiorImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease;
+}
+#hotelInteriorBlock .interiorbox:hover .interiorImg {
+  transform: scale(1.04);
+}
+
+/* Hover overlay — dark tint reveals magnify icon */
+#hotelInteriorBlock .interiorHoverBlockWrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 26, 61, 0);
+  transition: background .2s ease;
+  pointer-events: none;
+}
+#hotelInteriorBlock .interiorbox:hover .interiorHoverBlockWrapper {
+  background: rgba(0, 26, 61, 0.35);
+}
+/* Flatten display:table/table-cell from module CSS */
+#hotelInteriorBlock .interiorHoverPrimaryBlock,
+#hotelInteriorBlock .interiorHoverSecondaryBlock {
+  display: contents;
+}
+/* Magnify icon: circular pill, fades in on hover */
+#hotelInteriorBlock .interiorHoverBlockWrapper i {
+  opacity: 0;
+  color: #fff;
+  font-size: 20px;
+  background: rgba(0, 0, 0, 0.45);
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .2s ease;
+}
+#hotelInteriorBlock .interiorbox:hover .interiorHoverBlockWrapper i {
+  opacity: 1;
 }
 
 /* .htlRoomTypeDescTextContainer no longer exists in the template — no rule needed */
