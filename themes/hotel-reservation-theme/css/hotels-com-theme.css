@@ -3248,3 +3248,118 @@ body.order-opc .duitku_loading_overlay {
 /* ============================================================
    END — v65 CHECKOUT payment method cards
    ============================================================ */
+
+/* ============================================================
+   CHECKOUT — CTA buttons  (v66 / TASK-7)
+   Scope: body.order-opc only.
+
+   Broken before this patch:
+     • .proceed_btn_block a — Bootstrap blue gradient, 2px radius
+     • button[name=submitAddDiscount] — would be Bootstrap blue (voucher
+       form not rendered in this shop config but CSS must be correct)
+     • button#confirmOrder / .standard-checkout — advanced-API flow only,
+       not visible in classic flow but must be correct when it appears
+
+   The existing cascade already covers:
+     • a.submit-guest-details (TASK-5)
+     • p.payment_module > a  (v65 payment cards)
+   Those are NOT re-declared here.
+   ============================================================ */
+
+/* --- Primary CTAs --- */
+body.order-opc .proceed_btn_block a.btn,
+body.order-opc .proceed_btn_block .button-medium,
+body.order-opc button#confirmOrder,
+body.order-opc #confirmOrder,
+body.order-opc .standard-checkout,
+body.order-opc button[name="submitAddDiscount"],
+body.order-opc .opc-btn-primary {
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 12px 22px !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px;
+  transition: background .12s ease, border-color .12s ease;
+  float: none !important;
+}
+
+body.order-opc .proceed_btn_block a.btn:hover,
+body.order-opc .proceed_btn_block .button-medium:hover,
+body.order-opc button#confirmOrder:hover,
+body.order-opc .standard-checkout:hover,
+body.order-opc button[name="submitAddDiscount"]:hover,
+body.order-opc .opc-btn-primary:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* Reset .pull-right float on the proceed button so it doesn't detach */
+body.order-opc .proceed_btn_block {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding: 12px 0 4px !important;
+}
+
+/* --- Secondary outlined CTAs (voucher Edit / cancel links) --- */
+body.order-opc .opc-button-small.opc-btn-secondary,
+body.order-opc .edit-guest-info-btn,
+body.order-opc .edit-customer-information,
+body.order-opc a.btn-cancel,
+body.order-opc button.btn-cancel {
+  background: #fff !important;
+  background-image: none !important;
+  color: var(--hc-navy) !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  padding: 12px 22px !important;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+
+body.order-opc .opc-button-small.opc-btn-secondary:hover,
+body.order-opc .edit-guest-info-btn:hover,
+body.order-opc .edit-customer-information:hover,
+body.order-opc a.btn-cancel:hover,
+body.order-opc button.btn-cancel:hover {
+  background: rgba(0, 26, 61, 0.04) !important;
+  text-decoration: none !important;
+}
+
+/* --- Mobile: full-width primary CTAs --- */
+@media (max-width: 767px) {
+  body.order-opc .proceed_btn_block {
+    justify-content: stretch !important;
+  }
+  body.order-opc .proceed_btn_block a.btn,
+  body.order-opc .proceed_btn_block .button-medium,
+  body.order-opc button#confirmOrder,
+  body.order-opc #confirmOrder,
+  body.order-opc .standard-checkout {
+    width: 100% !important;
+    display: flex !important;
+  }
+}
+
+/* ============================================================
+   END — v66 CHECKOUT CTA buttons
+   ============================================================ */
