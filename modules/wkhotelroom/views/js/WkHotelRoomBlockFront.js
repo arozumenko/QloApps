@@ -71,11 +71,19 @@ function truncateText(target) {
     var lineHeight = parseInt($(target).css('line-height'), 10);
     var containerHeight = lineHeight * 3;
 
-    text = $(target).text();
+    var text = $(target).text();
+    var readmoreText = $('.htlRoomTypeDescReadmore').first().text();
     while ($(target).prop('scrollHeight') > containerHeight) {
         text = text.slice(0, -10);
-        $(target).text(text + ' ... ' + $('.htlRoomTypeDescReadmore').first().text());
+        $(target).text(text + '…' + (readmoreText ? ' ' + readmoreText : ''));
     }
 
-    return text;
+    // Trim to the last complete word boundary before the ellipsis
+    var lastSpace = text.trimRight().lastIndexOf(' ');
+    if (lastSpace > 0 && lastSpace < text.trimRight().length - 1) {
+        text = text.slice(0, lastSpace);
+    }
+
+    // Append ellipsis directly on the returned text so initToggleOptions always shows it
+    return text + '…';
 }

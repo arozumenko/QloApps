@@ -47,8 +47,11 @@
                                 {/if}
                                         <div class="col-sm-12 col-md-6 margin-btm-30">
                                             {block name='hotel_room_block_room_type_image'}
-                                                <a href="{$link->getProductLink($roomDisplay.id_product)|escape:'html':'UTF-8'}">
+                                                <a href="{$link->getProductLink($roomDisplay.id_product)|escape:'html':'UTF-8'}" class="htlRoomTypeImageLink">
                                                     <img src="{$roomDisplay.image|escape:'htmlall':'UTF-8'}" alt="{$roomDisplay.name|escape:'htmlall':'UTF-8'}" class="img-responsive width-100">
+                                                    {if isset($roomDisplay.image_count) && $roomDisplay.image_count > 1}
+                                                        <span class="htlRoomTypePhotoCount"><i class="icon icon-camera"></i> {$roomDisplay.image_count|escape:'htmlall':'UTF-8'}</span>
+                                                    {/if}
                                                 </a>
                                             {/block}
                                             {block name='displayHotelRoomsBlockImageAfter'}
@@ -56,30 +59,58 @@
                                             {/block}
                                             <div class="hotelRoomDescContainer">
                                                 {block name='hotel_room_block_room_type_description'}
-                                                    <div class="row margin-lr-0">
-                                                        <p class="htlRoomTypeNameText pull-left">{$roomDisplay.name|escape:'htmlall':'UTF-8'}</p>
+                                                    <p class="htlRoomTypeNameText">{$roomDisplay.name|escape:'htmlall':'UTF-8'}</p>
+                                                    {assign var='roomDesc' value=$roomDisplay.description|strip_tags|trim}
+                                                    {assign var='roomDescTruncated' value=$roomDesc|truncate:130:"…":false}
+                                                    {* If truncate didn't run (text fits) but the stored text ends mid-word (no terminal punctuation), append ellipsis *}
+                                                    {if $roomDescTruncated == $roomDesc}
+                                                        {assign var='lastChar' value=$roomDesc|substr:-1}
+                                                        {if $lastChar != '.' && $lastChar != '!' && $lastChar != '?' && $lastChar != '"' && $lastChar != "'"}
+                                                            {assign var='roomDescTruncated' value=$roomDescTruncated|cat:'…'}
+                                                        {/if}
+                                                    {/if}
+                                                    <div class="htlRoomTypeDescText">{$roomDescTruncated|escape:'htmlall':'UTF-8'}</div>
+                                                {/block}
+                                                {block name='hotel_room_block_feature_list'}
+                                                    {if (isset($roomDisplay.adults) && $roomDisplay.adults) || (isset($roomDisplay.bed_types) && $roomDisplay.bed_types)}
+                                                        <ul class="htlRoomTypeFeatures">
+                                                            {if isset($roomDisplay.adults) && $roomDisplay.adults}
+                                                                <li>
+                                                                    <i class="icon icon-user"></i>
+                                                                    {l s='Sleeps' mod='wkhotelroom'} {$roomDisplay.adults|escape:'htmlall':'UTF-8'}{if isset($roomDisplay.children) && $roomDisplay.children > 0} + {$roomDisplay.children|escape:'htmlall':'UTF-8'} {l s='children' mod='wkhotelroom'}{/if}
+                                                                </li>
+                                                            {/if}
+                                                            {if isset($roomDisplay.bed_types) && $roomDisplay.bed_types}
+                                                                {foreach from=$roomDisplay.bed_types item=bed}
+                                                                    <li>
+                                                                        <i class="icon icon-bed"></i>
+                                                                        {$bed.bed_type_name|escape:'htmlall':'UTF-8'}
+                                                                    </li>
+                                                                {/foreach}
+                                                            {/if}
+                                                        </ul>
+                                                    {/if}
+                                                {/block}
+                                                {block name='hotel_room_block_action'}
+                                                    <a class="htlRoomTypeMoreDetails" href="{$link->getProductLink($roomDisplay.id_product)|escape:'html':'UTF-8'}">{l s='More details' mod='wkhotelroom'} &#8250;</a>
+                                                    <div class="htlRoomTypePriceBlock">
                                                         {if $roomDisplay.show_price && !isset($restricted_country_mode) && !$PS_CATALOG_MODE}
-                                                            <p class="htlRoomTypePriceText pull-right">
-                                                                {if $roomDisplay.feature_price_diff >= 0}
-                                                                    <span class="wk_roomType_price {if $roomDisplay.feature_price_diff>0}room_type_old_price{/if}">{convertPrice price = $roomDisplay.price_without_reduction}</span>
+                                                            <p class="htlRoomTypePriceText">
+                                                                {if $roomDisplay.feature_price_diff > 0}
+                                                                    <span class="wk_roomType_price room_type_old_price">{convertPrice price = $roomDisplay.price_without_reduction}</span>
                                                                 {/if}
-                                                                {if $roomDisplay.feature_price_diff}
-                                                                    <span class="wk_roomType_price">{convertPrice price = $roomDisplay.feature_price}</span>
-                                                                {/if}
-                                                                <span class="wk_roomType_price_type">
-                                                                    /&nbsp;{l s='Per Night' mod='wkhotelroom'}
+                                                                <span class="htlRoomTypePriceCurrentLine">
+                                                                    {if $roomDisplay.feature_price_diff > 0}
+                                                                        <span class="wk_roomType_price">{convertPrice price = $roomDisplay.feature_price}</span>
+                                                                    {else}
+                                                                        <span class="wk_roomType_price">{convertPrice price = $roomDisplay.price_without_reduction}</span>
+                                                                    {/if}
+                                                                    <span class="wk_roomType_price_type">/ {l s='Per Night' mod='wkhotelroom'}</span>
                                                                 </span>
                                                             </p>
                                                         {/if}
                                                     </div>
-                                                    <div class="row margin-lr-0 htlRoomTypeDescText htlRoomTypeDescTextContainer">{$roomDisplay.description|escape:'html':'UTF-8'}</div>
-                                                    <div class="row htlRoomTypeDescOriginal" hidden>{$roomDisplay.description|escape:'html':'UTF-8'}</div>
-                                                    <div class="htlRoomTypeDescExtras"><span class='htlRoomTypeDescReadmore'>...{l s='Read More.' mod='wkhotelroom'}</span><span class='htlRoomTypeDescReadless'>...{l s='Read Less.' mod='wkhotelroom'}</span></div>
-                                                {/block}
-                                                {block name='hotel_room_block_action'}
-                                                    <div class="row margin-lr-0">
-                                                        <a class="btn htlRoomTypeBookNow" href="{$link->getProductLink($roomDisplay.id_product)|escape:'html':'UTF-8'}"><span>{if !isset($restricted_country_mode) && !$PS_CATALOG_MODE}{l s='book now' mod='wkhotelroom'}{else}{l s='View' mod='wkhotelroom'}{/if}</span></a>
-                                                    </div>
+                                                    <a class="btn htlRoomTypeBookNow" href="{$link->getProductLink($roomDisplay.id_product)|escape:'html':'UTF-8'}"><span>{if !isset($restricted_country_mode) && !$PS_CATALOG_MODE}{l s='book now' mod='wkhotelroom'}{else}{l s='View' mod='wkhotelroom'}{/if}</span></a>
                                                 {/block}
                                             </div>
                                         </div>

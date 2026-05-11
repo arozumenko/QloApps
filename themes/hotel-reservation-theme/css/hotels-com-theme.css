@@ -483,8 +483,8 @@ button.hc-search-btn:hover,
   flex-direction: column;
 }
 #hotelAmenitiesBlock  { order: 1; }
-#hotelInteriorBlock   { order: 2; }
-#hotelRoomsBlock      { order: 3; }
+#hotelRoomsBlock      { order: 2; }
+#hotelInteriorBlock   { order: 3; }
 #hotelTestimonialBlock { order: 4; }
 
 /* Interior block is no longer first — trim its top padding to match others */
@@ -492,13 +492,21 @@ button.hc-search-btn:hover,
 
 /* ----------------------------------------- amenities navy promo section */
 
-/* Outer navy panel — first section after hero, so add top breathing room via margin-top */
+/* Outer navy panel — first section after hero.
+   PRIORITY 3: Same 1320px effective width as rooms so both sections
+   align at wider viewports and escape the 1170px Bootstrap cap. */
 #hotelAmenitiesBlock {
   background: var(--hc-navy);
   border-radius: 16px;
-  padding: 32px 24px;
-  margin: 40px 0 24px;
   color: #fff;
+  /* Same breakout approach as #hotelRoomsBlock — identical math */
+  width: min(1320px, 100vw);
+  margin-top: 40px;
+  margin-bottom: 24px;
+  margin-left: calc(50% - min(660px, 50vw));
+  margin-right: 0;
+  padding: 32px clamp(16px, calc(50vw - 640px), 80px);
+  box-sizing: border-box;
 }
 
 /* Remove navy tint from .amenity_desc_cont — it's no longer a navy element */
@@ -572,6 +580,14 @@ button.hc-search-btn:hover,
 /* The .row.margin-lr-0 wrappers around pairs: neutralise them so they don't break the flex flow */
 #hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0 {
   display: contents !important;
+}
+
+/* PRIORITY 1 (amenities): Bootstrap .row::before/::after produce anonymous
+   flex items that consume slots and cause the "30px dead space on right" bug.
+   Suppress them so only real card elements count as flex children. */
+#hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0::before,
+#hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0::after {
+  display: none !important;
 }
 
 /* Each col-md-6 card: 25% width (4-up on desktop) */
@@ -698,9 +714,10 @@ button.hc-search-btn:hover,
   display: none;
 }
 
-/* ------------------------------------------------------------ room cards */
+/* ------------------------------------------------------------ room cards (global / product page) */
+/* .htlRoomTypeDescTextContainer removed from this group — it is a description text div,
+   not a card shell; giving it border+shadow is wrong and fights the room block overrides. */
 .our_room_block,
-.htlRoomTypeDescTextContainer,
 .product-container {
   background: #fff;
   border-radius: var(--hc-radius);
@@ -753,6 +770,320 @@ button.hc-search-btn:hover,
 .htlRoomTypeBookNow:hover,
 .htlRoomTypeBookNow a:hover { background: #a3060f; }
 
+/* ======================================================= #hotelRoomsBlock
+   Hotels.com "Top deals" 4-up card grid on the homepage.
+   Strategy mirrors the amenities block: display:contents on inner .row
+   wrappers so all cards flow into a single flex container.
+   NO edits to the module template.
+   ===================================================================== */
+
+/* PRIORITY 3: Widen rooms section beyond the .container 1170px cap so cards
+   get closer to the Hotels.com ~330px-per-card sizing at 1440.
+   We break out of the centered 1170px .container using a viewport-relative
+   margin that places the element centered at our target max-width of 1320px.
+   Formula: margin-left = 50% (half parent width) - 50vw (half viewport) + (vw - 1320px)/2
+            = 50% - 1320px/2   (when viewport ≥ 1320px, simplifies to 50% - 660px)
+   At 1440px: parent=1170, 50%=585; 585 + (720-660) = 645 → nope — simpler:
+   margin-left: calc(50% - 660px) shifts left edge to viewport_left + (vw/2 - 660)
+   which is the correct center position for a 1320px block. */
+#hotelRoomsBlock {
+  background: transparent;
+  width: min(1320px, 100vw);
+  margin-left: calc(50% - min(660px, 50vw));
+  margin-right: 0;
+  padding: 40px clamp(16px, calc(50vw - 640px), 80px) 24px;
+  box-sizing: border-box;
+}
+
+/* PRIORITY 4: Header row flex layout — left stack now, right slot ready for CTA */
+#hotelRoomsBlock .home_block_desc_wrapper {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+/* Left-side text group: heading + sub-heading stacked */
+#hotelRoomsBlock .home_block_desc_wrapper > div {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding-left: 0 !important;
+}
+#hotelRoomsBlock .home_block_heading {
+  font-family: var(--hc-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 0 0 6px;
+  line-height: 1.2;
+  text-align: left;
+}
+#hotelRoomsBlock .home_block_description {
+  font-size: 15px;
+  color: var(--hc-text-muted);
+  margin: 0;
+  line-height: 1.5;
+  text-align: left;
+}
+#hotelRoomsBlock .home_block_desc_line,
+#hotelRoomsBlock .home_block_seperator {
+  display: none;
+}
+
+/* ---- card grid -------------------------------------------------------- */
+
+/* Use CSS Grid on the outer col — it cleanly handles 4-up without
+   subpixel rounding issues from flexbox + gap + calc(25%). */
+#hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 0;
+}
+
+/* Neutralise the 2-card .row wrapper so its children flow into the grid */
+#hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 > .row {
+  display: contents !important;
+}
+
+/* PRIORITY 1 (CRITICAL): Bootstrap .row::before and .row::after (clearfix
+   pseudo-elements) become anonymous grid items when display:contents is set.
+   They consume grid column slots, leaving only 2 visible card columns.
+   Suppress them unconditionally so only real card elements occupy grid cells. */
+#hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 > .row::before,
+#hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 > .row::after {
+  display: none !important;
+}
+
+/* Each card column: full width inside grid cell */
+#hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 > .row > .col-md-6 {
+  width: 100% !important;
+  max-width: 100% !important;
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 2-up on tablet */
+@media (max-width: 991px) {
+  #hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 1-up on mobile */
+@media (max-width: 575px) {
+  #hotelRoomsBlock .home_block_content > .col-sm-12.col-xs-12 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ---- card shell ------------------------------------------------------- */
+/* The <a> image wrapper sits directly inside col-md-6; below it is
+   .hotelRoomDescContainer.  Wrap the whole col as a card. */
+#hotelRoomsBlock .col-md-6.margin-btm-30 {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+  display: flex;
+  flex-direction: column;
+}
+#hotelRoomsBlock .col-md-6.margin-btm-30:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+}
+
+/* ---- card image ------------------------------------------------------- */
+/* Image wrapper <a> — 16:10 aspect matches Hotels.com reference landscape ratio */
+#hotelRoomsBlock .col-md-6.margin-btm-30 > a:first-child {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  aspect-ratio: 16 / 10;
+  flex-shrink: 0;
+}
+#hotelRoomsBlock .col-md-6.margin-btm-30 > a:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  transition: transform .3s ease;
+}
+#hotelRoomsBlock .col-md-6.margin-btm-30:hover > a:first-child img {
+  transform: scale(1.04);
+}
+
+/* ---- card body -------------------------------------------------------- */
+/* Override the module's position:absolute overlay style at (min-width:530px) */
+#hotelRoomsBlock .hotelRoomDescContainer {
+  position: static !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  background-color: transparent !important;
+  background: transparent !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 16px 20px !important;
+  z-index: auto !important;
+  display: flex !important;
+  flex-direction: column;
+  flex: 1;
+  gap: 0;
+}
+
+/* Room name — full width, alone at top */
+#hotelRoomsBlock .htlRoomTypeNameText {
+  float: none !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: var(--hc-text) !important;
+  margin: 0 0 4px !important;
+  line-height: 1.3;
+  width: 100%;
+}
+
+/* ---- description: 2-line clamp, no border, no pill, no box ---- */
+#hotelRoomsBlock .htlRoomTypeDescText {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--hc-text-muted) !important;
+  margin: 0 0 8px !important;
+  /* flatten any box chrome */
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  /* kill Bootstrap .row negative margins if present */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  /* ensure white-space allows wrapping so line-clamp fires */
+  white-space: normal !important;
+}
+
+/* "More details" link */
+#hotelRoomsBlock .htlRoomTypeMoreDetails {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hc-navy);
+  text-decoration: none;
+  margin: 0 0 4px;
+  display: inline-block;
+}
+#hotelRoomsBlock .htlRoomTypeMoreDetails:hover { text-decoration: underline; color: var(--hc-navy); }
+
+/* Price block — pushed to bottom via margin-top: auto, right-aligned */
+#hotelRoomsBlock .htlRoomTypePriceBlock {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* Price text — flex column, right-aligned; old price on its own row, current+suffix inline */
+#hotelRoomsBlock .htlRoomTypePriceText {
+  float: none !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Zero out horizontal margins on price elements — container padding handles spacing */
+#hotelRoomsBlock .htlRoomTypePriceText,
+#hotelRoomsBlock .htlRoomTypePriceText .wk_roomType_price {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Old (strikethrough) price — standalone row above the current price */
+#hotelRoomsBlock .htlRoomTypePriceText > .wk_roomType_price.room_type_old_price {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  text-decoration: line-through;
+  line-height: 1.2;
+}
+
+/* Current price + "/ Per Night" grouped on one inline row */
+#hotelRoomsBlock .htlRoomTypePriceCurrentLine {
+  display: inline-flex !important;
+  align-items: baseline;
+  gap: 5px;
+}
+
+#hotelRoomsBlock .htlRoomTypePriceCurrentLine .wk_roomType_price {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: var(--hc-text) !important;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+/* "/Per Night" label */
+#hotelRoomsBlock .htlRoomTypePriceCurrentLine .wk_roomType_price_type {
+  font-size: 12px !important;
+  color: var(--hc-text-muted) !important;
+  font-weight: 400 !important;
+  line-height: 1.2;
+}
+
+/* Fallback: keep the old global selector in case wk_roomType_price_type appears outside the current line */
+#hotelRoomsBlock .wk_roomType_price_type {
+  font-size: 12px !important;
+  color: var(--hc-text-muted) !important;
+  font-weight: 400 !important;
+  line-height: 1.2;
+}
+
+/* ---- "Book Now" button — Hotels.com full-width navy pill ---------------- */
+#hotelRoomsBlock .htlRoomTypeBookNow {
+  display: block !important;
+  width: 100%;
+  margin: 10px 0 0;
+  padding: 13px 16px;
+  background: var(--hc-navy) !important;
+  color: #fff !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: none;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  transition: background .12s ease;
+  box-sizing: border-box;
+}
+#hotelRoomsBlock .htlRoomTypeBookNow:hover {
+  background: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+#hotelRoomsBlock .htlRoomTypeBookNow span {
+  text-transform: capitalize;
+}
+
 /* ------------------------------------------------------------ buttons */
 .btn-primary,
 .exclusive,
@@ -804,6 +1135,59 @@ button[type="submit"].btn-primary {
   border-radius: 999px;
   margin-top: 10px;
 }
+/* ------------------------------------------------------------ room card features */
+/* Reference: thin line icons, ~14px, dark grey, tight spacing (~4px between rows) */
+#hotelRoomsBlock .htlRoomTypeFeatures {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 8px;
+}
+#hotelRoomsBlock .htlRoomTypeFeatures li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--hc-text-muted);
+  line-height: 1.4;
+  padding: 3px 0;
+}
+#hotelRoomsBlock .htlRoomTypeFeatures li i {
+  font-size: 13px;
+  color: var(--hc-text-muted);
+  width: 15px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+/* ------------------------------------------------------------ photo count badge */
+/* Reference: small subtle pill, bottom-right, semi-transparent dark, thin padding */
+#hotelRoomsBlock .htlRoomTypeImageLink {
+  position: relative;
+  display: block;
+}
+#hotelRoomsBlock .htlRoomTypePhotoCount {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.52);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+#hotelRoomsBlock .htlRoomTypePhotoCount i {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* ------------------------------------------------------------ footer */
 .copyRightWrapper, #copyright_wrapper {
   background: #000814;
   color: #98a5b3;
@@ -811,3 +1195,5 @@ button[type="submit"].btn-primary {
   font-size: 13px;
   border-top: 1px solid rgba(255, 255, 255, .06);
 }
+
+/* .htlRoomTypeDescTextContainer no longer exists in the template — no rule needed */

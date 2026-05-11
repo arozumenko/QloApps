@@ -26,6 +26,9 @@ if (!defined('_PS_VERSION_')) {
 }
 
 require_once dirname(__FILE__).'/define.php';
+require_once _PS_MODULE_DIR_.'hotelreservationsystem/classes/HotelRoomType.php';
+require_once _PS_MODULE_DIR_.'hotelreservationsystem/classes/HotelRoomTypeBedType.php';
+require_once _PS_MODULE_DIR_.'hotelreservationsystem/classes/HotelBedType.php';
 
 class WkHotelRoom extends Module
 {
@@ -102,6 +105,27 @@ class WkHotelRoom extends Module
                 );
                 $htlRoom['feature_price'] = $featurePrice;
                 $htlRoom['feature_price_diff'] = (float)($priceWithoutReduction - $featurePrice);
+
+                // Sleeps / capacity
+                $htlRoomType = new HotelRoomType();
+                $htlRoomTypeInfo = $htlRoomType->getRoomTypeInfoByIdProduct($idProduct);
+                $htlRoom['adults'] = isset($htlRoomTypeInfo['adults']) ? (int)$htlRoomTypeInfo['adults'] : 0;
+                $htlRoom['children'] = isset($htlRoomTypeInfo['children']) ? (int)$htlRoomTypeInfo['children'] : 0;
+
+                // Bed types — join with bed type lang table for names
+                $bedRows = Db::getInstance()->executeS(
+                    'SELECT hbtl.`name` AS bed_type_name
+                    FROM `'._DB_PREFIX_.'htl_room_type_bed_type` rtbt
+                    INNER JOIN `'._DB_PREFIX_.'htl_bed_type_lang` hbtl
+                        ON hbtl.`id_bed_type` = rtbt.`id_bed_type`
+                        AND hbtl.`id_lang` = '.(int)$idLang.'
+                    WHERE rtbt.`id_product` = '.(int)$idProduct
+                );
+                $htlRoom['bed_types'] = is_array($bedRows) ? $bedRows : array();
+
+                // Photo count badge — hide when only one image
+                $images = Image::getImages($idLang, $idProduct);
+                $htlRoom['image_count'] = is_array($images) ? count($images) : 0;
             }
         }
         $this->context->smarty->assign(
