@@ -76,6 +76,8 @@
 		<!-- <link href='https://fonts.googleapis.com/css?family=Parisienne' rel='stylesheet' type='text/css'> -->
 		<!-- <link href='https://fonts.googleapis.com/css?family=PT+Serif:400,400italic,700,700italic' rel='stylesheet' type='text/css'> -->
 		<link href='//fonts.googleapis.com/css?family=Oxygen:400,300,700' rel='stylesheet' type='text/css'>
+		<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Serif+Display:wght@400&family=Playfair+Display:wght@400;500;600;700;800&display=swap' rel='stylesheet' type='text/css'>
+		<link rel="stylesheet" href="{$css_dir}hotels-com-theme.css?v=25" type="text/css" media="all" />
 	</head>
 	<body{if isset($page_name)} id="{$page_name|escape:'html':'UTF-8'}"{/if} class="{if isset($page_name)}{$page_name|escape:'html':'UTF-8'}{/if}{if isset($body_classes) && $body_classes|@count} {' '|implode:$body_classes}{/if}{if $hide_left_column} hide-left-column{else} show-left-column{/if}{if $hide_right_column} hide-right-column{else} hide-right-column{/if}{if isset($content_only) && $content_only} content_only{/if} lang_{$lang_iso}" style="{if $page_name == 'index'}height: 100%;{/if}">
 	{if !isset($content_only) || !$content_only}
@@ -117,7 +119,33 @@
 												<img class="logo img-responsive" src="{$logo_url}" alt="{$shop_name|escape:'html':'UTF-8'}"/>
 											</a>
 										</div>
+										<button type="button" class="hc-shop-travel" aria-haspopup="true" aria-expanded="false">
+											<span>{l s='Shop travel'}</span>
+											<svg class="hc-shop-travel__caret" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+										</button>
 										<div class="header-top-menu">
+											<ul class="hc-nav" role="list">
+												<li class="hc-nav__item hc-nav__item--app">
+													<a href="#" class="hc-nav__link hc-nav__link--pill">
+														<span>{l s='Open app'}</span>
+														<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+													</a>
+												</li>
+												<li class="hc-nav__item hc-nav__item--currency">
+													<button type="button" class="hc-nav__link hc-nav__currency-btn">
+														<span>USD</span>
+														<span class="hc-nav__flag" aria-label="{l s='United States'}">&#127482;&#127480;</span>
+													</button>
+												</li>
+												<li class="hc-nav__item"><a href="#" class="hc-nav__link">{l s='List your property'}</a></li>
+												<li class="hc-nav__item"><a href="#" class="hc-nav__link">{l s='Support'}</a></li>
+												<li class="hc-nav__item"><a href="#" class="hc-nav__link">{l s='Trips'}</a></li>
+												<li class="hc-nav__item hc-nav__item--msg">
+													<a href="#" class="hc-nav__link hc-nav__link--icon" aria-label="{l s='Communication Center'}">
+														<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+													</a>
+												</li>
+											</ul>
 											{block name='displayTop'}
 												{if isset($HOOK_TOP)}{$HOOK_TOP}{/if}
 											{/block}

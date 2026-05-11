@@ -1,0 +1,625 @@
+/*
+ * hotels-com-theme.css — clean rewrite.
+ *
+ * Strategy:
+ *  • Hide the legacy theme chrome we don't want (contact strip, long menu).
+ *  • Keep the legacy navy header bar but restyle it.
+ *  • Hide the legacy search-form container's positioning so it sits in
+ *    normal flow at the bottom of the hero, then we re-pin our own clean
+ *    `hc-*` markup with margin-only positioning.
+ *  • Everything else under hc-* class names — no fight with theme CSS.
+ */
+
+/* ---------------------------------------------------------------- tokens */
+:root {
+  --hc-red: #d60814;
+  --hc-navy: #001a3d;
+  --hc-navy-2: #00266b;
+  --hc-text: #0a0a0a;
+  --hc-text-muted: #4a5560;
+  --hc-text-faint: #8a93a0;
+  --hc-border: #d6d9de;
+  --hc-radius: 12px;
+  --hc-radius-pill: 999px;
+  --hc-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --hc-font-display: 'DM Serif Display', 'Playfair Display', Georgia, serif;
+}
+
+/* ---------------------------------------------------------------- base */
+body, button, input, select, textarea {
+  font-family: var(--hc-font);
+  color: var(--hc-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--hc-navy-2); }
+a:hover { color: var(--hc-red); }
+::selection { background: var(--hc-red); color: #fff; }
+
+/* ----------------------------------------- hide chrome we don't want */
+#nav-main,                          /* contact email/phone strip */
+#menu_cont,                         /* long horizontal menu drawer */
+.nav_toggle,                        /* hamburger */
+.close_navbar,
+.header-hotel-desc,                 /* "A place where comfort..." subtitle */
+.header-desc-welcome,               /* "Welcome To" eyebrow */
+.header-desc-container hr,
+.header-rmsearch-show-xs {
+  display: none !important;
+}
+
+/* ---------------------------------------------------- legacy header bar */
+.header-top {
+  background: var(--hc-navy);
+  padding: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .04);
+  min-height: 60px;
+}
+/* Constrain header width and give clear side breathing room. We zero the
+   .container's default 15px padding + row's -15px margin so our explicit
+   horizontal padding on .col-xs-12 is the single source of truth. */
+.header-top > .container {
+  max-width: 1280px !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.header-top > .container > .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+header .header-top > .container > .row > .col-xs-12,
+.header-top > .container > .row > .col-xs-12 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 16px;
+  min-height: 60px;
+  padding: 8px 24px !important;
+}
+/* Override global.css: header .header-top-menu uses row-reverse — force normal flow */
+header .header-top > .container > .row > .col-xs-12 .header-top-menu,
+.header-top .header-top-menu {
+  margin-left: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  padding: 0 !important;
+}
+#header_logo { flex: 0 0 auto; padding: 0 !important; margin: 0; }
+/* Override global.css max-height: 60px with !important; bump specificity */
+header .row #header_logo img,
+.header-top #header_logo img,
+#header_logo img {
+  filter: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0, 0, 0, .3));
+  max-height: 30px !important;
+  height: 30px !important;
+  width: auto !important;
+}
+
+/* "Shop travel ▾" — sits right next to the logo */
+.hc-shop-travel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--hc-font);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background .12s ease;
+}
+.hc-shop-travel:hover { background: rgba(255, 255, 255, .08); }
+.hc-shop-travel__caret { flex: 0 0 12px; }
+
+/* Right-side nav list */
+.hc-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hc-nav__item { margin: 0; padding: 0; line-height: 1; }
+.hc-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  color: #fff;
+  font-family: var(--hc-font);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.2;
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .12s ease, opacity .12s ease;
+  white-space: nowrap;
+}
+.hc-nav__link:hover,
+.hc-nav__link:focus {
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  text-decoration: none;
+}
+/* "Open app" — outlined pill */
+.hc-nav__link--pill {
+  border: 1px solid rgba(255, 255, 255, .55);
+  padding: 7px 14px;
+}
+.hc-nav__link--pill:hover { background: rgba(255, 255, 255, .12); }
+/* Currency button */
+.hc-nav__currency-btn { padding: 8px 12px; }
+.hc-nav__flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 50%;
+  overflow: hidden;
+}
+/* Icon-only links (message bubble) */
+.hc-nav__link--icon {
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+}
+
+/* Push existing cart + Sign in into the right cluster, keep them last */
+.header-top .header-top-menu > .header_user_info,
+.header-top .header-top-menu > .shopping_cart {
+  margin-left: 4px;
+}
+.header_user_info > a,
+.shopping_cart > a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  color: #fff !important;
+  text-shadow: none;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: opacity .12s ease;
+}
+.header_user_info > a:hover,
+.shopping_cart > a:hover {
+  opacity: .85;
+  background: transparent;
+}
+.shopping_cart .ajax_cart_quantity,
+.ajax_cart_quantity {
+  background: var(--hc-red);
+  color: #fff;
+  border-radius: var(--hc-radius-pill);
+  padding: 2px 8px;
+  font-weight: 600;
+  border: 2px solid var(--hc-navy);
+}
+
+/* ---------------------------------------------------------- hero block */
+/* The legacy <header id="header"> is the hero. Cap its height and let
+   the search form sit naturally below the title, no absolute positioning. */
+.header-container { position: relative; }
+
+#header {
+  position: relative;
+  height: 600px !important;
+  min-height: 600px !important;
+  max-height: 600px !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;       /* full-width children */
+  justify-content: flex-start; /* nav bar at top, push title/search down via margins */
+  padding: 0 !important;
+  overflow: visible;
+}
+/* subtle vignette so the centered title pops */
+#header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+              rgba(0, 26, 61, 0) 35%,
+              rgba(0, 26, 61, .25) 80%,
+              rgba(0, 26, 61, .45) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+#header > * { position: relative; z-index: 1; }
+
+/* Title — sits between nav bar and search; vertical position via margins */
+.header-hotel-name {
+  font-family: var(--hc-font-display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: #fff !important;
+  margin: 110px auto 36px !important;
+  max-width: 900px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .55);
+  text-align: center;
+}
+
+/* The legacy positioned wrapper around the search form — bring it INTO
+   normal flow so it sits inside the hero flex column. */
+.header-rmsearch-container,
+.header-rmsearch-container.header-rmsearch-hide-xs {
+  position: static !important;
+  width: 100% !important;
+  background: transparent !important;
+  background-image: none !important;
+  z-index: 1;
+}
+.header-rmsearch-wrapper,
+.header-rmsearch-primary,
+.header-rmsearch-primary > .container,
+.header-rmsearch-inner-wrapper {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+.fancy_search_header_xs { display: none !important; }
+
+/* ============================================================
+   THE NEW SEARCH BAR — hc-* clean implementation
+   ============================================================ */
+.hc-search-form {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   Search card — modeled on hotels.com.
+   - ONE white container card holds all fields + search button
+   - Fields are outlined sub-pills inside the card
+   - Search button is navy pill inside the card on the right
+   ============================================================ */
+
+/* Outer white card */
+.hc-search-bar {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+  padding: 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inner flex row — fields + button */
+.hc-search-bar__inner {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+}
+
+.hc-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid var(--hc-border);
+  border-radius: 8px;
+  box-shadow: none;
+  min-height: 56px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.hc-pill:hover {
+  border-color: var(--hc-navy);
+  box-shadow: 0 0 0 1px var(--hc-navy);
+}
+
+.hc-pill__icon {
+  font-size: 16px;
+  color: var(--hc-text);
+  flex: 0 0 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hc-pill__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hc-pill__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hc-text);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.hc-pill__value,
+.hc-pill__trigger {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--hc-text);
+  line-height: 1.3;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+  outline: none;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hc-pill__input {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--hc-text);
+  line-height: 1.3;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+  outline: none;
+}
+.hc-pill__input::placeholder { color: #6b7280; opacity: 1; font-weight: 400; }
+.hc-pill__sep { font-size: 12px; color: var(--hc-text-muted); margin: 0 4px; }
+
+/* Search button — navy pill inside the white card, same height as the field boxes.
+   Higher specificity required to override #search_hotel_block_form
+   #search_room_submit { width: 100% } in wk-global-search.css. */
+button.hc-search-btn,
+.hc-search-form .hc-search-btn,
+#search_hotel_block_form #search_room_submit,
+#search_room_submit.hc-search-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 96px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  background: var(--hc-navy) !important;
+  background-image: none !important;
+  background-color: var(--hc-navy) !important;
+  color: #fff !important;
+  border: 1px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: background .12s ease;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 28px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  align-self: stretch !important;
+  text-transform: none !important;
+}
+button.hc-search-btn:hover,
+.hc-search-form .hc-search-btn:hover,
+#search_room_submit.hc-search-btn:hover {
+  background: var(--hc-navy-2) !important;
+  border-color: var(--hc-navy-2) !important;
+}
+.hc-search-btn span { display: inline; color: inherit; text-transform: none; }
+
+/* "I'm traveling for business" — inside the white card, below the field row */
+.hc-business {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 4px 4px;
+  color: var(--hc-text);
+  font-size: 13px;
+}
+.hc-business__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 400;
+  cursor: default;
+  color: var(--hc-text);
+}
+.hc-business__label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--hc-navy);
+}
+.hc-business__info { color: var(--hc-text-muted); font-size: 14px; cursor: help; }
+
+/* ============================================================
+   SECTIONS BELOW THE HERO
+   ============================================================ */
+
+/* Slightly less aggressive top padding for the first section after hero */
+#hotelInteriorBlock { padding-top: 64px; }
+
+/* ----------------------------------------- amenities navy promo section */
+#hotelAmenitiesBlock,
+.amenity_desc_cont,
+.section-amenities {
+  background: var(--hc-navy);
+  border-radius: 16px;
+  padding: 48px 32px;
+  margin: 24px 0;
+  color: #fff;
+}
+#hotelAmenitiesBlock .amenity_heading,
+#hotelAmenitiesBlock .amenity_description,
+#hotelAmenitiesBlock p { color: #fff; }
+#hotelAmenitiesBlock .amenity_desc_primary,
+#hotelAmenitiesBlock .amenity_desc_secondary {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* Section headings */
+.amenity_heading {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+.amenity_desc_hr {
+  background: var(--hc-red);
+  border: none;
+  height: 3px;
+  width: 48px;
+  border-radius: 999px;
+  margin: 12px auto 20px;
+}
+
+/* ------------------------------------------------------------ room cards */
+.our_room_block,
+.htlRoomTypeDescTextContainer,
+.product-container {
+  background: #fff;
+  border-radius: var(--hc-radius);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.our_room_block:hover,
+.product-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, .12);
+}
+
+.htlRoomTypeNameText, .product-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--hc-text);
+  margin: 16px 18px 4px;
+}
+.htlRoomTypeDescText, .htlRoomTypeDescOriginal {
+  color: var(--hc-text-muted);
+  padding: 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.htlRoomTypePriceText, .wk_roomType_price {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--hc-text);
+  margin: 8px 18px 0;
+}
+.wk_roomType_price_type {
+  color: var(--hc-text-muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.htlRoomTypeBookNow,
+.htlRoomTypeBookNow a {
+  display: inline-block;
+  background: var(--hc-red);
+  color: #fff !important;
+  padding: 12px 24px;
+  margin: 14px 18px 18px;
+  border-radius: var(--hc-radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+.htlRoomTypeBookNow:hover,
+.htlRoomTypeBookNow a:hover { background: #a3060f; }
+
+/* ------------------------------------------------------------ buttons */
+.btn-primary,
+.exclusive,
+.newsletter-btn,
+button[type="submit"].btn-primary {
+  background: var(--hc-red);
+  color: #fff;
+  border: 1px solid var(--hc-red);
+  border-radius: var(--hc-radius-pill);
+  padding: 12px 28px;
+  font-weight: 600;
+}
+.btn-primary:hover,
+.exclusive:hover,
+.newsletter-btn:hover { background: #a3060f; border-color: #a3060f; }
+
+/* ------------------------------------------------------------ testimonials */
+.testimonialContentContainer {
+  background: #fff;
+  border-radius: var(--hc-radius);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+  padding: 28px;
+}
+.testimonialContentText { color: var(--hc-text); line-height: 1.6; font-size: 15px; }
+.testimonialPersonName { color: var(--hc-text); font-weight: 700; }
+.testimonialPersonDesig { color: var(--hc-text-muted); font-size: 13px; }
+
+/* ------------------------------------------------------------ footer */
+.footer-container,
+#footer,
+.footer-navigation-section,
+.footer-payment-block,
+#footer .row { background: var(--hc-navy); color: #cfd6e3; }
+#footer a, .footer-container a { color: #cfd6e3; }
+#footer a:hover, .footer-container a:hover { color: #fff; }
+.footer-section-heading {
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.footer-section-heading + hr {
+  background: var(--hc-red);
+  border: none;
+  height: 3px;
+  width: 40px;
+  border-radius: 999px;
+  margin-top: 10px;
+}
+.copyRightWrapper, #copyright_wrapper {
+  background: #000814;
+  color: #98a5b3;
+  padding: 18px 0;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+}
