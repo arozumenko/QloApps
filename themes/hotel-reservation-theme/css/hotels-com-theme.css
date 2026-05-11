@@ -218,7 +218,10 @@ header .row #header_logo img,
 /* ---------------------------------------------------------- hero block */
 /* The legacy <header id="header"> is the hero. Cap its height and let
    the search form sit naturally below the title, no absolute positioning. */
-.header-container { position: relative; }
+/* The template injects height:100% inline on #page and .header-container on
+   the index page; override both so they size to content, not the viewport. */
+#page { height: auto !important; }
+.header-container { position: relative; height: auto !important; }
 
 #header {
   position: relative;
@@ -472,42 +475,227 @@ button.hc-search-btn:hover,
    SECTIONS BELOW THE HERO
    ============================================================ */
 
-/* Slightly less aggressive top padding for the first section after hero */
-#hotelInteriorBlock { padding-top: 64px; }
+/* Reorder home sections: Amenities first, Interiors second.
+   The hook order in the DB has InteriorBlock before AmenitiesBlock;
+   we override visually with flex order on their shared parent. */
+#center_column > .clearfix {
+  display: flex;
+  flex-direction: column;
+}
+#hotelAmenitiesBlock  { order: 1; }
+#hotelInteriorBlock   { order: 2; }
+#hotelRoomsBlock      { order: 3; }
+#hotelTestimonialBlock { order: 4; }
+
+/* Interior block is no longer first — trim its top padding to match others */
+#hotelInteriorBlock { padding-top: 40px; }
 
 /* ----------------------------------------- amenities navy promo section */
-#hotelAmenitiesBlock,
-.amenity_desc_cont,
-.section-amenities {
+
+/* Outer navy panel — first section after hero, so add top breathing room via margin-top */
+#hotelAmenitiesBlock {
   background: var(--hc-navy);
   border-radius: 16px;
-  padding: 48px 32px;
-  margin: 24px 0;
+  padding: 32px 24px;
+  margin: 40px 0 24px;
   color: #fff;
 }
-#hotelAmenitiesBlock .amenity_heading,
-#hotelAmenitiesBlock .amenity_description,
-#hotelAmenitiesBlock p { color: #fff; }
-#hotelAmenitiesBlock .amenity_desc_primary,
-#hotelAmenitiesBlock .amenity_desc_secondary {
-  background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .08);
+
+/* Remove navy tint from .amenity_desc_cont — it's no longer a navy element */
+.amenity_desc_cont {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
 }
 
-/* Section headings */
-.amenity_heading {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
+/* Header row: left-aligned heading + sub-heading */
+#hotelAmenitiesBlock .home_block_desc_wrapper {
+  margin-bottom: 20px;
 }
-.amenity_desc_hr {
-  background: var(--hc-red);
-  border: none;
-  height: 3px;
-  width: 48px;
-  border-radius: 999px;
-  margin: 12px auto 20px;
+/* Kill Bootstrap col-md-offset-* / col-lg-offset-* centering — can't edit module tpl */
+#hotelAmenitiesBlock .home_block_desc_wrapper > div {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding-left: 0 !important;
+}
+#hotelAmenitiesBlock .home_block_heading {
+  font-family: var(--hc-font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 6px;
+  line-height: 1.2;
+  text-align: left;
+}
+#hotelAmenitiesBlock .home_block_description {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  line-height: 1.5;
+  text-align: left;
+}
+#hotelAmenitiesBlock .home_block_desc_line {
+  display: none;
+}
+
+/* Fix the broken position:absolute from the module CSS */
+#hotelAmenitiesBlock .homeAmenitiesBlock {
+  position: static !important;
+  z-index: auto !important;
+}
+
+/* Hide the tablet/mobile duplicate variants at ALL breakpoints */
+#hotelAmenitiesBlock .visible-sm,
+#hotelAmenitiesBlock .visible-xs {
+  display: none !important;
+}
+
+/* Force the hidden-xs hidden-sm desktop cards to show at ALL breakpoints */
+#hotelAmenitiesBlock .hidden-xs.hidden-sm {
+  display: block !important;
+}
+
+/* Make homeAmenitiesBlock a flex container so all cards flow in one row.
+   justify-content: space-between fills edge-to-edge with no trailing dead space. */
+#hotelAmenitiesBlock .homeAmenitiesBlock {
+  display: flex !important;
+  flex-wrap: wrap;
+  margin-left: -8px;
+  margin-right: -8px;
+  justify-content: space-between;
+}
+
+/* The .row.margin-lr-0 wrappers around pairs: neutralise them so they don't break the flex flow */
+#hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0 {
+  display: contents !important;
+}
+
+/* Each col-md-6 card: 25% width (4-up on desktop) */
+#hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0 > .col-md-6 {
+  width: calc(25% - 16px) !important;
+  min-width: 0;
+  float: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin: 0 8px 16px !important;
+  display: flex !important;
+  flex-shrink: 0;
+}
+
+/* tablet: 2-up */
+@media (max-width: 991px) {
+  #hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0 > .col-md-6 {
+    width: calc(50% - 16px) !important;
+  }
+}
+
+/* mobile: 1-up */
+@media (max-width: 575px) {
+  #hotelAmenitiesBlock .homeAmenitiesBlock > .row.margin-lr-0 > .col-md-6 {
+    width: calc(100% - 16px) !important;
+  }
+}
+
+/* The .amenity_content row inside each col: stack vertically as a white card */
+#hotelAmenitiesBlock .amenity_content {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* All inner cols in amenity_content: full width, stacked */
+#hotelAmenitiesBlock .amenity_content > .col-md-6.padding-lr-0 {
+  width: 100% !important;
+  float: none !important;
+  padding: 0 !important;
+  flex-shrink: 0;
+}
+
+/* Image always on top: use order to force image before text regardless of HTML order */
+#hotelAmenitiesBlock .amenity_content > .col-md-6:not(.amenity_desc_cont) {
+  order: 1;
+}
+#hotelAmenitiesBlock .amenity_content > .amenity_desc_cont {
+  order: 2;
+  flex: 1;
+}
+
+/* Image fills full width with 16:9 ratio */
+#hotelAmenitiesBlock .amenity_img_primary {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+#hotelAmenitiesBlock .amenity_img_secondary {
+  padding-bottom: 56.25%; /* 16:9 */
+  background-size: cover;
+  background-position: center center;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Description column: white, sits below image, fills remaining height */
+#hotelAmenitiesBlock .amenity_desc_cont {
+  width: 100% !important;
+  float: none !important;
+  padding: 0 !important;
+  flex: 1;
+  display: flex;
+}
+
+#hotelAmenitiesBlock .amenity_desc_primary {
+  background: #fff !important;
+  width: 100%;
+  display: flex !important;
+  align-items: flex-start;
+}
+
+#hotelAmenitiesBlock .amenity_desc_secondary {
+  background: #fff !important;
+  border: none !important;
+  display: block !important;
+  text-align: left !important;
+  vertical-align: top !important;
+  padding: 18px 20px !important;
+  width: 100%;
+}
+
+/* Card text: dark on white */
+#hotelAmenitiesBlock .amenity_heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--hc-text) !important;
+  margin: 0 0 6px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+#hotelAmenitiesBlock .amenity_description {
+  font-size: 13px;
+  color: var(--hc-text-muted) !important;
+  line-height: 1.5;
+  margin: 0;
+  /* line-clamp to 3 lines so cards stay equal height */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#hotelAmenitiesBlock .amenity_desc_hr {
+  display: none;
+}
+
+/* Separator below the block */
+#hotelAmenitiesBlock .home_block_seperator {
+  display: none;
 }
 
 /* ------------------------------------------------------------ room cards */
