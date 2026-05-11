@@ -1320,28 +1320,160 @@ button[type="submit"].btn-primary {
   .hc-reviews__score-big { font-size: 42px; }
 }
 
-/* ------------------------------------------------------------ footer */
+/* ------------------------------------------------------------ footer (Hotels.com cream style) */
+
+/* Force sans-serif on every node in the footer; kill legacy text-shadow on links */
+.footer-container,
+.footer-container *,
+#footer,
+#footer *,
+.copyRightWrapper,
+.copyRightWrapper * {
+  font-family: var(--hc-font) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* Cream/beige background */
 .footer-container,
 #footer,
-.footer-navigation-section,
-.footer-payment-block,
-#footer .row { background: var(--hc-navy); color: #cfd6e3; }
-#footer a, .footer-container a { color: #cfd6e3; }
-#footer a:hover, .footer-container a:hover { color: #fff; }
-.footer-section-heading {
-  color: #fff;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 700;
+#footer .row,
+.footer-navigation-section {
+  background: #f7f3eb !important;
+  color: var(--hc-navy) !important;
 }
-.footer-section-heading + hr {
-  background: var(--hc-red);
-  border: none;
-  height: 3px;
-  width: 40px;
-  border-radius: 999px;
-  margin-top: 10px;
+
+/* Hide noisy module sections — not present in reference */
+#footer #social_block,
+#footer .footer-payment-block,
+#footer #blocknewsletter,
+#footer .col-sm-3:has(#social_block),
+#footer .col-sm-3:has(.footer-payment-block),
+#footer .col-sm-3:has(#blocknewsletter) {
+  display: none !important;
+}
+
+/* Column headings: bold 14px dark navy, no uppercase, no letter-spacing, no accent line */
+.footer-section-heading,
+.footer-section-heading p,
+.footer-section-heading > * {
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: var(--hc-navy) !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  margin: 0 0 10px !important;
+}
+.footer-section-heading + hr,
+.footer-section-heading hr,
+#footer hr {
+  display: none !important;
+}
+
+/* Expand the single remaining .col-sm-3 CMS block to full width so the
+   5-column link grid can span the entire footer. Scoped to #footer so it
+   does not affect Bootstrap .col-sm-3 usage elsewhere. */
+.footer-container #footer .row > .col-sm-3 {
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Hide the "Explore" section heading — each link IS the column's content */
+.footer-container #footer .footer-section-heading {
+  display: none !important;
+}
+
+/* 5-column grid: each <li> becomes one column */
+.footer-container #footer .footer-navigation-section,
+.footer-container #footer ul.footer-navigation-section,
+.footer-container #footer .col-sm-3 ul {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 24px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 32px !important;
+}
+.footer-container #footer .footer-navigation-section li,
+.footer-container #footer .col-sm-3 li {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block;
+}
+
+/* Responsive: 3-up on tablet */
+@media (max-width: 991px) {
+  .footer-container #footer .footer-navigation-section,
+  .footer-container #footer ul.footer-navigation-section,
+  .footer-container #footer .col-sm-3 ul {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+/* Responsive: 2-up on mobile */
+@media (max-width: 575px) {
+  .footer-container #footer .footer-navigation-section,
+  .footer-container #footer ul.footer-navigation-section,
+  .footer-container #footer .col-sm-3 ul {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Links: 13px regular underlined navy, no text-shadow */
+#footer a,
+.footer-container a,
+.footer-navigation-section a {
+  font-family: var(--hc-font) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hc-navy) !important;
+  text-decoration: underline !important;
+  text-shadow: none !important;
+  line-height: 1.5 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+#footer a:hover,
+.footer-container a:hover,
+.footer-navigation-section a:hover {
+  color: var(--hc-navy) !important;
+  text-decoration: none !important;
+}
+
+/* Copyright block — consolidated (single source of truth) */
+.copyRightWrapper,
+#copyright_wrapper {
+  background: #f7f3eb !important;
+  border-top: 1px solid var(--hc-border) !important;
+  padding: 14px 0 20px !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+.copyRight,
+.copyRightWrapper p,
+.copyRightWrapper .copyRight,
+#copyright_wrapper p {
+  font-family: var(--hc-font) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  margin: 0 auto !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  text-shadow: none !important;
+}
+.copyRight a,
+.copyRightWrapper a,
+#copyright_wrapper a {
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  text-decoration: underline !important;
+  text-shadow: none !important;
 }
 /* ------------------------------------------------------------ room card features */
 /* Reference: thin line icons, ~14px, dark grey, tight spacing (~4px between rows) */
@@ -1395,13 +1527,10 @@ button[type="submit"].btn-primary {
   opacity: 0.9;
 }
 
-/* ------------------------------------------------------------ footer */
-.copyRightWrapper, #copyright_wrapper {
-  background: #000814;
-  color: #98a5b3;
-  padding: 18px 0;
-  font-size: 13px;
-  border-top: 1px solid rgba(255, 255, 255, .06);
+/* copyright hover (no duplicate block — see consolidated rules above) */
+.copyRightWrapper a:hover,
+#copyright_wrapper a:hover {
+  text-decoration: none !important;
 }
 
 /* ============================================================ #hotelInteriorBlock

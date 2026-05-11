@@ -52,7 +52,8 @@ $(document).ready(function(){
 		$(this).find('div.interiorHoverBlockWrapper').hide();
 	});
 
-    $("div.interiorbox").fancybox({
+    $("div.interiorbox, a.interiorbox").fancybox({
+	    live: false,
 	    autoDimensions: true,
 	    autoScale: true,
 	    autoSize: true,
