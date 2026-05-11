@@ -230,9 +230,10 @@
 															<div class="card-header" id="order-payment-head">
 																{block name='order_opc_payment_heading'}
 																	<h5 class="accordion-header" data-toggle="collapse" data-target="#collapse-order-payment" aria-expanded="true" aria-controls="collapse-order-payment">
-																		<span>{l s='Payment Information'}</span>
+																		<span><i class="icon-lock hc-payment-lock-icon"></i>{l s='Payment Information'}</span>
 																		<i class="icon-angle-left pull-right accordion-left-arrow {if $step->step_is_current}hidden{/if}"></i>
 																	</h5>
+																	<p class="hc-payment-tagline"><i class="icon-lock"></i> {l s='Safe, secure transactions. Your personal information is protected.'}</p>
 																{/block}
 															</div>
 															{if $step->step_is_reachable}

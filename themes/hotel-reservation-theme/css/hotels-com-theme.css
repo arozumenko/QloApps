@@ -3065,3 +3065,186 @@ body#order-opc .btn.submit-guest-details {
 /* ============================================================
    END — v63 CHECKOUT guest form fields
    ============================================================ */
+
+/* ============================================================
+   CHECKOUT — payment method cards  (v65)
+   Scope: body.order-opc only
+   Each module renders p.payment_module > a — we style them as
+   clickable bordered cards matching the Hotels.com payment block.
+   No radio state (classic flow navigates on click, no selection).
+   ============================================================ */
+
+/* Lock icon in the payment heading — shrink it to match h5 size */
+body.order-opc .hc-payment-lock-icon {
+  font-size: 14px !important;
+  margin-right: 6px !important;
+  color: var(--hc-text-muted) !important;
+  vertical-align: middle !important;
+}
+
+/* Tagline below "Payment Information" heading */
+body.order-opc .hc-payment-tagline {
+  font-family: var(--hc-font) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  margin: 4px 0 0 0 !important;
+  padding: 0 !important;
+  line-height: 1.4 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+body.order-opc .hc-payment-tagline .icon-lock {
+  font-size: 12px !important;
+  color: var(--hc-text-muted) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Stack the module wrappers with consistent gap */
+body.order-opc #opc_payment_methods-content,
+body.order-opc #HOOK_PAYMENT {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  padding: 0 !important;
+}
+
+/* The .row / .col wrappers that each module wraps itself in —
+   strip bootstrap gutters so the card fills the column cleanly */
+body.order-opc #HOOK_PAYMENT .row,
+body.order-opc #opc_payment_methods-content .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+body.order-opc #HOOK_PAYMENT [class*="col-"],
+body.order-opc #opc_payment_methods-content [class*="col-"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+}
+
+/* Each module's <p> wrapper — zero out legacy spacing */
+body.order-opc p.payment_module,
+body.order-opc #HOOK_PAYMENT p.payment_module {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  display: block !important;
+}
+
+/* The clickable <a> inside each module — card treatment */
+body.order-opc p.payment_module > a,
+body.order-opc #HOOK_PAYMENT p.payment_module > a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  background: #fff !important;
+  background-image: none !important;
+  background-color: #fff !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: var(--hc-radius) !important;
+  padding: 16px 20px !important;
+  color: var(--hc-text) !important;
+  font-family: var(--hc-font) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease !important;
+  box-shadow: none !important;
+  min-height: 64px !important;
+  /* Remove the legacy padding-left:100px (background-image offset) */
+  padding-left: 20px !important;
+  /* Reset position so legacy :after arrow doesn't float oddly */
+  position: relative !important;
+}
+
+/* Hover — navy border + subtle elevation */
+body.order-opc p.payment_module > a:hover,
+body.order-opc #HOOK_PAYMENT p.payment_module > a:hover {
+  border-color: var(--hc-navy) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  text-decoration: none !important;
+  color: var(--hc-text) !important;
+  transform: translateY(-1px) !important;
+}
+body.order-opc p.payment_module > a:active,
+body.order-opc #HOOK_PAYMENT p.payment_module > a:active {
+  transform: translateY(0) !important;
+  box-shadow: none !important;
+}
+
+/* Hide the legacy FontAwesome chevron-right pseudo that global.css injects */
+body.order-opc p.payment_module > a::after,
+body.order-opc #HOOK_PAYMENT p.payment_module > a::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Muted <span> inside the link (e.g. "(order processing will be longer)") */
+body.order-opc p.payment_module > a > span:not(.err_duitku_unavalible),
+body.order-opc #HOOK_PAYMENT p.payment_module > a > span:not(.err_duitku_unavalible) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  margin-left: auto !important;
+  white-space: nowrap !important;
+}
+
+/* Duitku unavailable error span */
+body.order-opc p.payment_module > a > .err_duitku_unavalible {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--hc-red) !important;
+  margin-left: 8px !important;
+}
+
+/* Any inline <img> inside the link (brand mark) — keep it right-aligned */
+body.order-opc p.payment_module > a > img {
+  max-height: 32px !important;
+  width: auto !important;
+  margin-left: auto !important;
+  border-radius: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+/* PayPal: the hidden methods wrapper that slides down below the button —
+   make sure it doesn't inherit card border from the <p> chain */
+body.order-opc .qlo_paypal_methods_wrapper {
+  border: none !important;
+  background: transparent !important;
+  padding: 12px 0 4px !important;
+}
+
+/* Duitku loading overlay — keep it visually consistent */
+body.order-opc .duitku_loading_overlay {
+  text-align: center !important;
+  padding: 12px 0 !important;
+}
+
+/* Mobile — reduce padding slightly */
+@media (max-width: 480px) {
+  body.order-opc p.payment_module > a,
+  body.order-opc #HOOK_PAYMENT p.payment_module > a {
+    padding: 14px 16px !important;
+    padding-left: 16px !important;
+    font-size: 14px !important;
+    min-height: 56px !important;
+  }
+  body.order-opc p.payment_module > a > span:not(.err_duitku_unavalible),
+  body.order-opc #HOOK_PAYMENT p.payment_module > a > span:not(.err_duitku_unavalible) {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   END — v65 CHECKOUT payment method cards
+   ============================================================ */
