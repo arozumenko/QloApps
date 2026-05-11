@@ -286,6 +286,56 @@ The upstream rules forbid agents from running git commands or modifying core fil
 - **Write** git operations (`commit`, `push`, `merge`, `rebase`, `reset`, branch creation/deletion) still require explicit user approval before being executed.
 - Modifying core files is allowed for fork-specific work (e.g., the AdminLoginController patch), but every such change should be called out in the response so the user can decide whether it should also be sent upstream.
 
+### Role overrides
+
+All agents import `.agents/role-overrides.md` at session start. That file is the canonical
+source for ADO-specific command overrides (replacing `gh issue`/`gh pr` with `mcp__ado__*`
+calls), git remote rules, L3 pipeline routing, and branch/commit naming conventions.
+**Read it before writing any issue comment or opening any PR.**
+
+---
+
+## Current Product Goals
+
+### 1. hotels.com visual parity
+
+The primary user-facing goal is to make the QloApps booking flow look and feel like
+[hotels.com](https://hotels.com). Key areas in priority order:
+
+| Area | Pages / templates affected |
+|---|---|
+| Search form | `modules/wkroomsearchblock/views/templates/hook/searchForm.tpl` |
+| Search results | `modules/hotelreservationsystem/` front controllers |
+| Hotel / property page | Room listing, photos, reviews, booking widget |
+| Checkout | Order flow (`controllers/front/order*`) |
+| Header / navigation | `themes/hotel-reservation-theme/header.tpl` |
+
+CSS baseline: `themes/hotel-reservation-theme/css/hotels-com-theme.css` (new file, not yet committed).
+
+When working on UI tasks: use the `frontend-design` skill and compare against https://hotels.com.
+Use `qa-ux` and `qa-mobile` skills to verify output.
+
+### 2. L3 Support Pipeline
+
+Structured bug escalation path for production issues:
+
+```
+Bug reported (ADO work item, type: Bug)
+  ↓
+Issue Reproducer — confirms + documents exact reproduction steps
+  ↓
+RCA Investigator — traces code path, identifies root cause, posts findings
+  ↓
+Tech Lead — reviews RCA, creates fix task(s) as child work items
+  ↓
+js-dev — implements fix on fix/AB-<ID>-* branch, opens ADO PR
+  ↓
+QA — verifies fix, comments on ADO work item, PM closes
+```
+
+All communication goes through **ADO work item comments** (`mcp__ado__wit_add_work_item_comment`).
+Terminal output to PM/user is a one-line summary only.
+
 ---
 
 **Resources:**

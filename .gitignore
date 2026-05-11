@@ -256,3 +256,15 @@ admin/themes/default/css/screen.css
 
 **sitemap.xml
 robots.txt
+# QA (qa-agent generated output + MCP configs with API keys)
+reports/*.html
+reports/*.log
+reports/*.txt
+tests/__pycache__/
+.mcp.json
+.cursor/mcp.json
+.windsurf/mcp.json
+.vscode/mcp.json
+octobots/
+.octobots/
+.env.octobots
