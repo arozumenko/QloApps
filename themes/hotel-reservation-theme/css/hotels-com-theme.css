@@ -2887,3 +2887,181 @@ body#order-opc .cart_total_detail_block .cart_final_total_block > .cart_total_va
 /* ============================================================
    END — v62 CHECKOUT price details card
    ============================================================ */
+
+/* ============================================================
+   CHECKOUT — guest form fields  [v63 / TASK-5]
+   Scoped entirely to body.order-opc.
+   Hotels.com "Who's checking in?" style — clean outlined inputs,
+   navy focus rings, side-by-side First/Last, Proceed as navy pill.
+   ============================================================ */
+
+/* Section heading "* Required" hint — right-aligned in card-header */
+body.order-opc .card-header .required-hint,
+body.order-opc .card-header small.required-hint {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text-muted) !important;
+  float: right;
+  line-height: 1.6;
+}
+
+/* All form inputs and selects on the OPC page */
+body.order-opc input[type="text"],
+body.order-opc input[type="email"],
+body.order-opc input[type="tel"],
+body.order-opc input[type="password"],
+body.order-opc input[type="number"],
+body.order-opc select,
+body.order-opc textarea,
+body.order-opc .form-control {
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--hc-text) !important;
+  background: #fff !important;
+  background-image: none !important;
+  border: 1px solid var(--hc-border) !important;
+  border-radius: 8px !important;
+  padding: 11px 14px !important;
+  box-shadow: none !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+/* Focus state — navy outline, no Bootstrap blue glow */
+body.order-opc input[type="text"]:focus,
+body.order-opc input[type="email"]:focus,
+body.order-opc input[type="tel"]:focus,
+body.order-opc input[type="password"]:focus,
+body.order-opc input[type="number"]:focus,
+body.order-opc select:focus,
+body.order-opc textarea:focus,
+body.order-opc .form-control:focus {
+  outline: none !important;
+  border-color: var(--hc-navy) !important;
+  box-shadow: 0 0 0 2px rgba(0, 26, 61, 0.15) !important;
+}
+
+/* Form group labels */
+body.order-opc .form-group > label,
+body.order-opc .form-group > .control-label {
+  font-family: var(--hc-font) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--hc-text) !important;
+  margin-bottom: 6px !important;
+  display: block;
+}
+
+/* Required asterisk after label in .required form groups */
+body.order-opc .required > label::after,
+body.order-opc .required.form-group > label::after {
+  content: " *";
+  color: var(--hc-red);
+}
+
+/* Spacing between form groups */
+body.order-opc .form-group {
+  margin-bottom: 16px !important;
+}
+
+/* First/Last name side-by-side — ensure flex row on desktop.
+   The markup already has col-sm-5 siblings inside a .row;
+   this guarantees they stay side-by-side even if Bootstrap
+   grid floats break inside the OPC accordion. */
+body.order-opc #customer_guest_detail_form .row,
+body.order-opc form#customer_guest_detail_form .row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  margin-left: -8px !important;
+  margin-right: -8px !important;
+}
+body.order-opc #customer_guest_detail_form [class*="col-"],
+body.order-opc form#customer_guest_detail_form [class*="col-"] {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+
+/* Email field — full width override when markup uses col-sm-6 */
+body.order-opc #customer_guest_detail_form .col-sm-6 {
+  flex: 0 0 100% !important;
+  max-width: 100% !important;
+}
+
+/* Guest info display block (isGuest=true) — clean padding */
+body.order-opc #checkout-guest-info-block {
+  padding: 8px 0 16px !important;
+}
+body.order-opc #checkout-guest-info-block p {
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  color: var(--hc-text) !important;
+  margin-bottom: 6px !important;
+}
+body.order-opc #checkout-guest-info-block strong {
+  font-weight: 600 !important;
+  color: var(--hc-text) !important;
+}
+
+/* Proceed / Submit button — primary navy pill.
+   Selector targets the <a> anchor used as the submit trigger.
+   Also covers the logged-in-user variant if present. */
+body.order-opc a.submit-guest-details,
+body.order-opc .submit-guest-details {
+  display: inline-block !important;
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 2px solid var(--hc-navy) !important;
+  border-radius: 999px !important;
+  padding: 12px 28px !important;
+  font-family: var(--hc-font) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: background .12s ease, transform .08s ease;
+  cursor: pointer;
+}
+body.order-opc a.submit-guest-details:hover,
+body.order-opc .submit-guest-details:hover {
+  background: var(--hc-navy-2) !important;
+  background-color: var(--hc-navy-2) !important;
+  background-image: none !important;
+  border-color: var(--hc-navy-2) !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  transform: translateY(-1px);
+}
+body.order-opc a.submit-guest-details:active,
+body.order-opc .submit-guest-details:active {
+  transform: translateY(0);
+}
+/* Override Bootstrap .btn-default background that may win on <a> elements */
+body#order-opc a.btn.submit-guest-details,
+body#order-opc .btn.submit-guest-details {
+  background: var(--hc-navy) !important;
+  background-color: var(--hc-navy) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: var(--hc-navy) !important;
+  border-radius: 999px !important;
+}
+
+/* Mobile — stack cols to single column below 768px */
+@media (max-width: 767px) {
+  body.order-opc #customer_guest_detail_form [class*="col-"],
+  body.order-opc form#customer_guest_detail_form [class*="col-"] {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================
+   END — v63 CHECKOUT guest form fields
+   ============================================================ */
