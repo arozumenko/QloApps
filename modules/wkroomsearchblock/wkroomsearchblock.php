@@ -124,6 +124,16 @@ class WkRoomSearchBlock extends Module
             $objSearchHelper = new WkRoomSearchHelper();
             $objSearchHelper->assignSearchPanelVariables();
             return $this->display(__FILE__, 'roomTypePageSearch.tpl');
+        } elseif ('category' == Tools::getValue('controller')) {
+            $idCategory = (int) Tools::getValue('id_category');
+            if (Validate::isLoadedObject($objCategory = new Category($idCategory))
+                && HotelBranchInformation::getHotelIdByIdCategory($idCategory)
+                && $objCategory->hasParent(Configuration::get('PS_LOCATIONS_CATEGORY'))
+            ) {
+                $objSearchHelper = new WkRoomSearchHelper();
+                $objSearchHelper->assignSearchPanelVariables();
+                return $this->display(__FILE__, 'categoryPageSearch.tpl');
+            }
         }
     }
 
@@ -136,21 +146,10 @@ class WkRoomSearchBlock extends Module
         }
     }
 
-    // search panel block on the category page on left block
+    // category page search now renders above results via displayAfterHookTop
     public function hookDisplayLeftColumn()
     {
-        if ('category' == Tools::getValue('controller')) {
-            $idCategory = Tools::getValue('id_category');
-            if (Validate::isLoadedObject($objCategory = new Category((int) $idCategory))
-                && HotelBranchInformation::getHotelIdByIdCategory($idCategory)
-            ) {
-                if ($objCategory->hasParent(Configuration::get('PS_LOCATIONS_CATEGORY'))) {
-                    $objSearchHelper = new WkRoomSearchHelper();
-                    $objSearchHelper->assignSearchPanelVariables();
-                    return $this->display(__FILE__, 'categoryPageSearch.tpl');
-                }
-            }
-        }
+        return '';
     }
 
     public function hookDisplayHeader()
