@@ -105,6 +105,8 @@
 														{if isset($occupancy_required_for_booking) && $occupancy_required_for_booking}
 															<div class="booking_guest_occupancy_conatiner">
 																{block name='occupancy_field'}
+																	{assign var=occupancies value=$room_v['occupancies']}
+																	{assign var=occupancy_adults value=$room_v['occupancy_adults']}
 																	{include file="./occupancy_field.tpl" room_type_info=$room_v total_available_rooms=$room_v['room_left']}
 																{/block}
 															</div>

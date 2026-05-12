@@ -206,6 +206,29 @@ class CategoryControllerCore extends FrontController
 
             if ($booking_data = $objBookingDetail->dataForFrontSearch($bookingParams)) {
                 $booking_data['rm_data'] = array_values($booking_data['rm_data']);
+
+                // Pre-fill occupancy data from search URL params into each room type entry so
+                // the occupancy widget renders with the searched values instead of "Select Occupancy".
+                // Mirrors the pattern in ProductController.php lines ~849-853.
+                foreach ($booking_data['rm_data'] as &$roomTypeData) {
+                    if ($occupancy && is_array($occupancy)) {
+                        $roomTypeData['occupancies'] = $occupancy;
+                        $roomTypeData['occupancy_adults'] = array_sum(array_column($occupancy, 'adults'));
+                        $roomTypeData['occupancy_children'] = array_sum(array_column($occupancy, 'children'));
+                    } else {
+                        // No search occupancy — fall back to room type base adult count (1 room, base adults)
+                        $roomTypeData['occupancies'] = array(
+                            array(
+                                'adults' => isset($roomTypeData['adults']) ? (int)$roomTypeData['adults'] : 1,
+                                'children' => 0,
+                            ),
+                        );
+                        $roomTypeData['occupancy_adults'] = isset($roomTypeData['adults']) ? (int)$roomTypeData['adults'] : 1;
+                        $roomTypeData['occupancy_children'] = 0;
+                    }
+                }
+                unset($roomTypeData);
+
                 if ($sort_by && $sort_value) {
                     $indi_arr = array();
 
