@@ -162,9 +162,8 @@
         </div>
 
         {* Search button *}
-        <button type="submit" class="hc-search-btn" name="search_room_submit" id="search_room_submit" aria-label="Search">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span class="sr-only">{l s='Search' mod='wkroomsearchblock'}</span>
+        <button type="submit" class="hc-search-btn" name="search_room_submit" id="search_room_submit">
+            <span>{l s='Search' mod='wkroomsearchblock'}</span>
         </button>
       </div>{* /.hc-search-bar__inner *}
 
