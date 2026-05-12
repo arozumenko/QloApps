@@ -4131,14 +4131,20 @@ body#category .room_cont .booking_guest_occupancy:hover {
 body#category .columns-container { padding-top: 0; }
 body#category #columns { padding-top: 8px; }
 
-/* #253 — Circular icon-only search button */
+/* #253 — Circular icon-only search button (all overrides in one place) */
+button.hc-search-btn,
+.hc-search-form .hc-search-btn,
+#search_hotel_block_form #search_room_submit,
+#search_room_submit.hc-search-btn,
 .hc-search-btn {
   width: 48px !important;
   height: 48px !important;
   min-width: 48px !important;
+  max-width: 48px !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  flex-shrink: 0;
+  flex: 0 0 48px !important;
+  align-self: center !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -4152,4 +4158,30 @@ body#category #columns { padding-top: 8px; }
   white-space: nowrap !important;
 }
 .hc-search-btn svg { display: block; flex-shrink: 0; }
+
+/* Fix Book Now inner span — global.css applies a blue gradient to
+   .button.ajax_add_to_cart_button span that bleeds through */
+body#category a.ajax_add_to_cart_button span {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: inline !important;
+  color: inherit !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Fix calendar z-index — .date-picker-wrapper defaults to z-index:1
+   which hides it behind the header. Also allow overflow on the search
+   wrapper so the calendar isn't clipped. */
+.date-picker-wrapper {
+  z-index: 9999 !important;
+}
+body#category #header,
+body#category .header-rmsearch-wrapper,
+body#category .hc-search-form,
+body#category .hc-search-bar {
+  overflow: visible !important;
+}
 
