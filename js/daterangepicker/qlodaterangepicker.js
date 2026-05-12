@@ -46,13 +46,13 @@
                 customArrowPrevSymbol: '<i class="icon icon-angle-left"></i>',
                 customArrowNextSymbol: '<i class="icon icon-angle-right"></i>',
                 getValue: function() {
-                    return $(this).find('span').html();
+                    return $(this).find('.hc-pill__value').html();
                 },
                 setValue: function(s) {
                     if (s) {
-                        $(this).find('span').html(s.replace('to', '&nbsp;<i class="icon icon-minus"></i>&nbsp;'));
+                        $(this).find('.hc-pill__value').html(s.replace('to', '&nbsp;<i class="icon icon-minus"></i>&nbsp;'));
                     } else {
-                        $(this).find('span').html(
+                        $(this).find('.hc-pill__value').html(
                             RangePickerCheckin + ' &nbsp;<i class="icon icon-minus"></i>&nbsp; ' + RangePickerCheckout
                         );
                     }
