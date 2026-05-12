@@ -4131,3 +4131,25 @@ body#category .room_cont .booking_guest_occupancy:hover {
 body#category .columns-container { padding-top: 0; }
 body#category #columns { padding-top: 8px; }
 
+/* #253 — Circular icon-only search button */
+.hc-search-btn {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  flex-shrink: 0;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.hc-search-btn .sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0,0,0,0) !important;
+  white-space: nowrap !important;
+}
+.hc-search-btn svg { display: block; flex-shrink: 0; }
+
