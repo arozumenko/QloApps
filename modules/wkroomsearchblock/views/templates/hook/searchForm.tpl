@@ -35,7 +35,7 @@
             <input type="hidden" id="check_in_time" name="check_in_time" {if isset($search_data['date_from'])}value="{$search_data['date_from']|escape:'htmlall':'UTF-8'}"{/if}>
             <input type="hidden" id="check_out_time" name="check_out_time" {if isset($search_data['date_to'])}value="{$search_data['date_to']|escape:'htmlall':'UTF-8'}"{/if}>
             <div class="hc-pill__body">
-                <span class="hc-pill__label">{l s='Dates' mod='wkroomsearchblock'}</span>
+                <div class="hc-pill__label">{l s='Dates' mod='wkroomsearchblock'}</div>
                 <span class="hc-pill__value">
                     {l s='Check-in' mod='wkroomsearchblock'} <i class="icon icon-minus hc-pill__sep"></i> {l s='Check-out' mod='wkroomsearchblock'}
                 </span>
