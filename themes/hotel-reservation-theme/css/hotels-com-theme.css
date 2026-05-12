@@ -4008,9 +4008,12 @@ body#category #header > .banner,
 body#category #nav-main { display: none; }
 
 /* Wrapper that the categoryPageSearch.tpl renders into via displayAfterHookTop */
+body#category #header {
+  background-color: #ffffff !important;
+}
 body#category .header-rmsearch-wrapper {
-  background: #fff;
-  padding: 16px 0 20px;
+  background: #ffffff !important;
+  padding: 16px 0 20px !important;
 }
 body#category .header-rmsearch-wrapper .filter_header { display: none; }
 body#category .header-rmsearch-wrapper .hc-search-form {
