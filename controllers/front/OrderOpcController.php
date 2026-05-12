@@ -411,7 +411,7 @@ class OrderOpcControllerCore extends ParentOrderController
             // Adding CSS style sheet
             $this->addCSS(_THEME_CSS_DIR_.'order-opc.css');
             // Adding JS files
-            $this->addJS(_THEME_JS_DIR_.'order-opc.js');
+            $this->addJS(_THEME_JS_DIR_.'order-opc.js?v=72');
             $this->addJqueryPlugin('scrollTo');
         } else {
             $this->addJS(_THEME_MOBILE_JS_DIR_.'opc.js');

@@ -779,6 +779,270 @@ $(document).ready(function()
 		});
 
 	}
+
+	/* ============================================================
+	   v68 — Flat single-page checkout additions
+	   • Kill Bootstrap accordion: remove .collapse class + set aria-expanded
+	   • Inject payment radio inputs into each payment card
+	   • Wire Book Now button to orchestrate guest save + payment redirect
+	   ============================================================ */
+
+	// 1. Force all accordion sections open on load
+	// Remove the .collapse class that Bootstrap uses to hide panels,
+	// and set aria-expanded so BS doesn't re-collapse them on click.
+	$('.opc-collapse').removeClass('collapse').attr('aria-expanded', 'true');
+	// Also set all accordion toggles to "expanded" so Bootstrap won't fire a hide
+	$('[data-toggle="collapse"]').attr('aria-expanded', 'true').each(function() {
+		var target = $(this).data('target');
+		if (target) {
+			$(target).removeClass('collapse').addClass('in').css({
+				'display': 'block',
+				'height': 'auto'
+			});
+		}
+	});
+
+	// 2. Inject radio inputs into payment module cards
+	$('p.payment_module > a').each(function(i, el) {
+		var $a = $(el);
+		var radioId = 'hc-payment-radio-' + i;
+		// Prevent duplicate injection if called more than once
+		if ($a.find('input.hc-payment-radio').length === 0) {
+			var $radio = $('<input>', {
+				type: 'radio',
+				name: 'hc_payment_module_select',
+				id: radioId,
+				value: $a.attr('href') || '',
+				'class': 'hc-payment-radio'
+			});
+			$a.prepend($radio);
+		}
+		// Intercept clicks — select radio, add selected class, do NOT navigate
+		$a.off('click.hc').on('click.hc', function(e) {
+			e.preventDefault();
+			$('input.hc-payment-radio').prop('checked', false);
+			$a.find('input.hc-payment-radio').prop('checked', true);
+			$('p.payment_module > a').removeClass('hc-payment-selected');
+			$a.addClass('hc-payment-selected');
+		});
+	});
+
+	// 3. Book Now orchestration — comprehensive validation before submit (v71)
+
+	/**
+	 * Collect validation errors across every visible form on the OPC page.
+	 * Returns an array of { field: $jqueryObject, message: string } objects.
+	 */
+	function hcCollectValidationErrors() {
+		var errors = [];
+
+		// --- 3a. Required fields in every visible form ---
+		var $visibleForms = $('form').filter(':visible');
+		$visibleForms.each(function() {
+			var $form = $(this);
+
+			// Skip the login form and the voucher form — they are not part of the booking flow
+			if ($form.attr('id') === 'login_form' || $form.attr('id') === 'voucher') {
+				return;
+			}
+
+			// For #customer_guest_detail_form, only validate when the checkbox is checked
+			if ($form.attr('id') === 'customer_guest_detail_form') {
+				if (!$('#customer_guest_detail').prop('checked')) {
+					return;
+				}
+			}
+
+			$form.find('input, select, textarea').filter(':visible').each(function() {
+				var $field = $(this);
+
+				// Determine if required — wrapper .required div OR is_required class OR required attribute
+				var isRequired = $field.attr('required') ||
+				                 $field.hasClass('is_required') ||
+				                 $field.attr('aria-required') === 'true' ||
+				                 $field.closest('.required').length > 0;
+
+				if (!isRequired) { return; }
+
+				// Skip hidden inputs and submit buttons
+				var type = ($field.attr('type') || '').toLowerCase();
+				if (type === 'hidden' || type === 'submit' || type === 'button') { return; }
+
+				// Checkbox / radio: must be checked
+				if (type === 'checkbox' || type === 'radio') {
+					// Skip the hc-payment-radio here — handled separately below
+					if ($field.hasClass('hc-payment-radio')) { return; }
+					if (!$field.is(':checked')) {
+						errors.push({ field: $field, message: 'This field is required' });
+					}
+					return;
+				}
+
+				var val = $field.val();
+				if (!val || (typeof val === 'string' && val.trim() === '')) {
+					errors.push({ field: $field, message: 'This field is required' });
+					return;
+				}
+
+				// Type-specific format validation
+				if (type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val.trim())) {
+					errors.push({ field: $field, message: 'Please enter a valid email address' });
+				}
+			});
+		});
+
+		// --- 3b. TOS checkbox ---
+		var $tos = $('#cgv').filter(':visible');
+		if ($tos.length && !$tos.is(':checked')) {
+			errors.push({ field: $tos, message: 'Please accept the terms of service' });
+		}
+
+		// --- 3c. Payment method selection (v72 hc-payment-method radio) ---
+		if (!$('input[name="hc_payment_method"]:checked').length) {
+			// Fallback: new selector not present — check legacy radios
+			var $paymentSelected = $('input.hc-payment-radio:checked');
+			if ($paymentSelected.length === 0) {
+				var $firstPaymentModule = $('p.payment_module').filter(':visible').first();
+				var $firstOption = $('.hc-payment-options').first();
+				var $errTarget = $firstOption.length ? $firstOption : ($firstPaymentModule.length ? $firstPaymentModule : $('body'));
+				errors.push({ field: $errTarget, message: 'Please select a payment method' });
+			}
+		}
+		// If Card is selected, validate card detail fields
+		if ($('input[name="hc_payment_method"]:checked').val() === 'card') {
+			['hc-card-name', 'hc-card-number', 'hc-card-exp', 'hc-card-cvv', 'hc-card-zip'].forEach(function(id) {
+				var $f = $('#' + id);
+				if ($f.length && !$f.val().trim()) {
+					errors.push({ field: $f, message: 'Please complete this field' });
+				}
+			});
+		}
+
+		return errors;
+	}
+
+	/**
+	 * Decorate failing fields with error classes and inline messages.
+	 * Also scrolls to the first failing field.
+	 */
+	function hcShowValidationErrors(errors) {
+		// Clear previous decorations
+		$('.hc-field-error').removeClass('hc-field-error');
+		$('.hc-error-message').remove();
+
+		if (errors.length === 0) { return; }
+
+		errors.forEach(function(e) {
+			e.field.addClass('hc-field-error');
+			var $msg = $('<small class="hc-error-message"></small>').text(e.message);
+			// Append after the closest .form-group, or after the field's parent, or after the field itself
+			var $target = e.field.closest('.form-group, .required, p.payment_module').first();
+			if ($target.length) {
+				$target.append($msg);
+			} else {
+				e.field.after($msg);
+			}
+		});
+
+		// Scroll to the first failing field
+		var $first = errors[0].field;
+		$('html, body').animate({ scrollTop: $first.offset().top - 120 }, 250);
+
+		// Summary message in the error box near the button
+		var count = errors.length;
+		$('#hc-book-now-error')
+			.text('Please fix ' + count + ' field' + (count > 1 ? 's' : '') + ' before booking')
+			.show();
+	}
+
+	// Book Now — validate everything first, then delegate to existing flow
+	$(document).off('click.hcbook', '#hc-book-now');
+	$('#hc-book-now').off('click.hcbook2').on('click.hcbook2', function(e) {
+		e.preventDefault();
+
+		var $btn = $(this);
+		var $errorBox = $('#hc-book-now-error');
+		$errorBox.hide().text('');
+
+		var $submitAccountBtn = $('#submitAccount, #submitGuestAccount').first();
+		var $guestDetailForm = $('#customer_guest_detail_form');
+
+		// If the new-account / guest-checkout form is present and visible, run
+		// comprehensive validation before triggering the AJAX save.
+		if ($submitAccountBtn.length && $submitAccountBtn.is(':visible')) {
+			var errors = hcCollectValidationErrors();
+			hcShowValidationErrors(errors);
+			if (errors.length > 0) { return false; }
+
+			// All fields valid — trigger the existing AJAX save handler.
+			// On success it calls location.reload(); the reloaded page will
+			// show the logged-in state and the user clicks Book Now once more.
+			$submitAccountBtn.trigger('click');
+			return false;
+		}
+
+		// For logged-in user with optional guest-detail form, run full validation too.
+		var errors = hcCollectValidationErrors();
+		hcShowValidationErrors(errors);
+		if (errors.length > 0) { return false; }
+
+		// --- All validations passed ---
+
+		// Step B: Resolve payment URL from selected method (v72: uses hcGetSelectedPaymentUrl)
+		var paymentUrl;
+		if (typeof hcGetSelectedPaymentUrl === 'function' && $('input[name="hc_payment_method"]').length) {
+			// v72 Hotels.com selector present
+			paymentUrl = hcGetSelectedPaymentUrl();
+		} else {
+			// Legacy fallback — read URL from .hc-payment-radio:checked
+			var $selectedRadio = $('input.hc-payment-radio:checked');
+			if ($selectedRadio.length === 0) {
+				$errorBox.text('Please select a payment method to continue.').show();
+				$('html,body').animate({ scrollTop: $('p.payment_module').first().offset().top - 100 }, 300);
+				return false;
+			}
+			paymentUrl = $selectedRadio.val();
+		}
+
+		if (!paymentUrl) {
+			$errorBox.text('Selected payment method has no URL. Please refresh and try again.').show();
+			return false;
+		}
+
+		// Step C: Save guest details (logged-in user with "booking for someone else")
+		if ($guestDetailForm.length && $('#customer_guest_detail').prop('checked')) {
+			$btn.prop('disabled', true).addClass('hc-loading');
+			$guestDetailForm.get(0).submit();
+			try { sessionStorage.setItem('hc_pending_payment_url', paymentUrl); } catch(ex) {}
+			return false;
+		}
+
+		// Step D: Navigate to payment URL
+		$btn.prop('disabled', true).addClass('hc-loading');
+		window.location.href = paymentUrl;
+		return false;
+	});
+
+	// On page load, check if there's a pending payment URL (from guest-detail form save redirect)
+	(function() {
+		try {
+			var pendingUrl = sessionStorage.getItem('hc_pending_payment_url');
+			if (pendingUrl) {
+				sessionStorage.removeItem('hc_pending_payment_url');
+				// Select the matching payment card and navigate
+				$('p.payment_module > a').each(function() {
+					if ($(this).attr('href') === pendingUrl) {
+						$(this).trigger('click.hc');
+					}
+				});
+				// Navigate after a brief tick to let radio selection render
+				setTimeout(function() {
+					window.location.href = pendingUrl;
+				}, 100);
+			}
+		} catch(ex) {}
+	})();
+
 });
 
 function updateCarrierList(json)
@@ -1560,3 +1824,66 @@ $(document).on('keydown', '#new_account_form input', function(e) {
 		$('#new_account_form #opc_account_form:visible button[type="submit"]').click();
 	}
 });
+
+/* --- v69: Special/accessibility requests toggle --- */
+$(document).on('click', '#hc-toggle-requests', function(e) {
+	e.preventDefault();
+	var $textarea = $('#hc-special-requests');
+	if ($textarea.is(':visible')) {
+		$textarea.slideUp(150);
+	} else {
+		$textarea.slideDown(150, function() {
+			$textarea.focus();
+		});
+	}
+});
+
+/* ============================================================
+   v72 — Hotels.com-style payment selector
+   ============================================================ */
+
+// Radio change: update selected class and show/hide card details
+$(document).on('change', 'input[name="hc_payment_method"]', function() {
+	var sel = $(this).val();
+	$('.hc-payment-option').removeClass('hc-payment-option--selected');
+	$(this).closest('.hc-payment-option').addClass('hc-payment-option--selected');
+	if (sel === 'card') {
+		$('body').removeClass('hc-payment-not-card');
+	} else {
+		$('body').addClass('hc-payment-not-card');
+	}
+});
+
+// Also toggle selected state when clicking anywhere on the label (belt-and-suspenders)
+$(document).on('click', '.hc-payment-option', function() {
+	$('.hc-payment-option').removeClass('hc-payment-option--selected');
+	$(this).addClass('hc-payment-option--selected');
+});
+
+/**
+ * Map the selected visual payment option to the real payment module URL
+ * hidden inside .hc-legacy-payment-hidden.
+ */
+function hcGetSelectedPaymentUrl() {
+	var sel = $('input[name="hc_payment_method"]:checked').val();
+	var $hidden = $('.hc-legacy-payment-hidden');
+
+	// Bankwire URL — used for Card and Apple Pay (offline gateway mapping)
+	var bankwireUrl = $hidden.find('p.payment_module a.bankwire').attr('href') ||
+	                  $hidden.find('p.payment_module a[href*="bankwire"]').attr('href') ||
+	                  $hidden.find('p.payment_module a').first().attr('href');
+
+	// PayPal URL — qlopaypalcommerce module
+	var paypalUrl = $hidden.find('p.payment_module a.qlo_paypal_payment').attr('href') ||
+	                $hidden.find('p.payment_module a#qlo_paypal_btn').attr('href') ||
+	                $hidden.find('p.payment_module a[href*="paypal"]').attr('href') ||
+	                $hidden.find('p.payment_module a').last().attr('href');
+
+	var urlMap = {
+		card:      bankwireUrl,
+		apple_pay: bankwireUrl,
+		paypal:    paypalUrl || bankwireUrl
+	};
+
+	return urlMap[sel] || bankwireUrl || null;
+}

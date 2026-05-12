@@ -50,35 +50,14 @@
 										{include file="$tpl_dir./errors.tpl"}
 									{/block}
 
-									{* Accordian for all blocks *}
-									<div class="accordion" id="oprder-opc-accordion">
+									{* Flat single-page checkout — no accordion chrome [v68] *}
+									<div id="oprder-opc-accordion">
 										<input type="hidden" name="opc_id_address_delivery" value="{$cart->id_address_delivery}" id="opc_id_address_delivery" />
 										<input type="hidden" name="opc_id_address_invoice" value="{$cart->id_address_invoice}" id="opc_id_address_invoice" />
 										{if isset($checkout_process_steps) && $checkout_process_steps}
 											{foreach $checkout_process_steps as $step}
 												{if $step->step_key == 'checkout_rooms_summary'}
-													{block name='order_opc_rooms_summary'}
-														<div class="card">
-															<div class="card-header" id="shopping-cart-summary-head">
-																{block name='order_opc_rooms_summary_heading'}
-																	<h5 class="accordion-header" data-toggle="collapse" data-target="#collapse-shopping-cart" aria-expanded="true" aria-controls="collapse-shopping-cart">
-																		<span>{l s='Rooms & Price Summary'}</span>
-																		<i class="icon-angle-left pull-right accordion-left-arrow {if $step->step_is_current}hidden{/if}"></i>
-																	</h5>
-																{/block}
-															</div>
-															{if $step->step_is_reachable}
-																<div id="collapse-shopping-cart" class="opc-collapse {if !$step->step_is_current}collapse{/if}" aria-labelledby="shopping-cart-head" data-parent="#oprder-opc-accordion">
-																	<div class="card-body">
-																		{* This tpl includes room type lists in the orders *}
-																		{block name='shopping_cart'}
-																			{include file="$tpl_dir./shopping-cart.tpl"}
-																		{/block}
-																	</div>
-																</div>
-															{/if}
-														</div>
-													{/block}
+													{* Rooms & Price Summary moved to right column [v68] *}
 												{* End Shopping Cart *}
 												{elseif $step->step_key == 'checkout_customer'}
 													{block name='order_opc_guest_information'}
@@ -91,9 +70,9 @@
 																	</h5>
 																{/block}
 															</div>
-															{if $step->step_is_reachable}
+															{* Force-render guest info regardless of step_is_reachable [v69] *}
 																{block name='order_opc_guest_detail_wrapper'}
-																	<div id="collapse-guest-info" class="opc-collapse {if !$step->step_is_current}collapse{/if}" aria-labelledby="guest-info-head" data-parent="#oprder-opc-accordion">
+																	<div id="collapse-guest-info" class="opc-collapse" aria-labelledby="guest-info-head" data-parent="#oprder-opc-accordion">
 																		<div class="card-body">
 																			{if $is_logged || $isGuest}
 																				{if $is_logged}
@@ -216,7 +195,6 @@
 																		{/if}
 																	</div>
 																{/block}
-															{/if}
 														</div>
 													{/block}
 												{elseif $step->step_key == 'checkout_payment'}
@@ -236,8 +214,9 @@
 																	<p class="hc-payment-tagline"><i class="icon-lock"></i> {l s='Safe, secure transactions. Your personal information is protected.'}</p>
 																{/block}
 															</div>
-															{if $step->step_is_reachable}
-																<div id="collapse-order-payment" class="opc-collapse {if !$step->step_is_current}collapse{/if}" aria-labelledby="order-payment-head" data-parent="#oprder-opc-accordion">
+															{* Force-render payment section regardless of step_is_reachable so fields are always visible [v69] *}
+																{* Server-side validation still applies on POST — this only affects rendering *}
+																<div id="collapse-order-payment" class="opc-collapse" aria-labelledby="order-payment-head">
 																	<div class="card-body">
 																		<!-- Payment -->
 																		{block name='order_payment'}
@@ -246,17 +225,54 @@
 																		<!-- END Payment -->
 																	</div>
 																</div>
-															{/if}
 														</div>
 													{/block}
 												{/if}
 											{/foreach}
 										{/if}
 									</div>
+
+									{* Book Now CTA — single submit button [v68] *}
+									<div class="hc-book-now-wrapper">
+										<p class="hc-book-now-policy">{l s='By completing this booking I acknowledge that I have read and accept the'} <a href="{$link->getCMSLink(3)|escape:'html':'UTF-8'}">{l s='terms and policies'}</a>.</p>
+										<button type="button" id="hc-book-now" class="hc-book-now-btn">{l s='Book now'}</button>
+										<div id="hc-book-now-error" class="hc-book-now-error" style="display:none;"></div>
+									</div>
+
 								</div>
 							{/block}
 							{block name='order_opc_right_column'}
-								<div class="col-md-4">
+								<div class="col-md-4 hc-right-sticky">
+									{* Rooms & Price Summary card — moved here from left column [v68] *}
+									{if isset($checkout_process_steps) && $checkout_process_steps}
+										{foreach $checkout_process_steps as $step}
+											{if $step->step_key == 'checkout_rooms_summary'}
+												{block name='order_opc_rooms_summary'}
+													<div class="card">
+														<div class="card-header" id="shopping-cart-summary-head">
+															<h5>
+																<span>{l s='Rooms & Price Summary'}</span>
+															</h5>
+														</div>
+														{* Always render room summary — gate removed for UX (approach B: new partial, legacy hidden via CSS) [v69] *}
+															<div id="collapse-shopping-cart" class="opc-collapse">
+																{* New Hotels.com-style room card (approach B) *}
+																<div class="hc-room-summary-wrap">
+																	{include file="$tpl_dir./_partials/hc-room-summary.tpl"}
+																</div>
+																{* Legacy markup kept for cart logic (remove/extra-services links) but hidden via CSS *}
+																<div class="card-body hc-legacy-cart-body">
+																	{block name='shopping_cart'}
+																		{include file="$tpl_dir./shopping-cart.tpl"}
+																	{/block}
+																</div>
+															</div>
+													</div>
+												{/block}
+											{/if}
+										{/foreach}
+									{/if}
+
 									{block name='order_opc_cart_total_detail'}
 										{* Total cart details, tax details, advance payment details and voucher details *}
 										{include file="$tpl_dir./cart-total-block.tpl"}
@@ -333,15 +349,15 @@
 								</div>
 							{/block}
 						{else}
-							{capture name=path}{l s='Your booking cart'}{/capture}
-							{block name='order_opc_heading'}
-								<h2 class="page-heading">{l s='Your booking cart'}</h2>
-							{/block}
-							{block name='errors'}
-								{include file="$tpl_dir./errors.tpl"}
-							{/block}
-
-							<p class="alert alert-warning">{l s='You have not added any rooms or products to your cart yet.'}</p>
+							{* Empty-cart friendly state — replaces the two scary alert boxes [v73] *}
+							<div class="hc-empty-cart">
+								<div class="hc-empty-cart__icon">
+									<i class="icon-suitcase"></i>
+								</div>
+								<h2 class="hc-empty-cart__heading">{l s='Your booking cart is empty'}</h2>
+								<p class="hc-empty-cart__subtext">{l s="Looks like you haven't added any rooms yet. Browse our rooms and find your perfect stay."}</p>
+								<a class="hc-empty-cart__cta" href="{$link->getPageLink('index')|escape:'html':'UTF-8'}">{l s='Browse rooms'}</a>
+							</div>
 						{/if}
 						{block name='order_opc_js_vars'}
 							{strip}

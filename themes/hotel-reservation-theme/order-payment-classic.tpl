@@ -42,6 +42,79 @@
         <div id="HOOK_TOP_PAYMENT">{$HOOK_TOP_PAYMENT}</div>
     {/block}
     {if $HOOK_PAYMENT}
+        {if $opc}
+            {* Hotels.com-style payment selector [v72] *}
+            <div class="hc-payment-card-wrapper">
+              <div class="hc-payment-options">
+                <label class="hc-payment-option hc-payment-option--selected" data-payment-target="card">
+                  <input type="radio" name="hc_payment_method" value="card" checked class="hc-payment-radio-vis" />
+                  <span class="hc-payment-option__label">{l s='Card'}</span>
+                  <i class="icon-credit-card hc-payment-option__brand"></i>
+                </label>
+                <label class="hc-payment-option" data-payment-target="apple_pay">
+                  <input type="radio" name="hc_payment_method" value="apple_pay" class="hc-payment-radio-vis" />
+                  <span class="hc-payment-option__label">{l s='Apple Pay'}</span>
+                  <span class="hc-payment-option__brand hc-brand-applepay"> Pay</span>
+                </label>
+                <label class="hc-payment-option" data-payment-target="paypal">
+                  <input type="radio" name="hc_payment_method" value="paypal" class="hc-payment-radio-vis" />
+                  <span class="hc-payment-option__label">{l s='PayPal'}</span>
+                  <span class="hc-payment-option__brand hc-brand-paypal">PayPal</span>
+                </label>
+              </div>
+
+              {* Card details — visible only when Card option is selected *}
+              <div class="hc-card-details" id="hc-card-details-block">
+                <p class="hc-card-details__label">{l s='Card details'}</p>
+                <div class="hc-card-network-row">
+                  <span class="hc-card-network hc-card-network--amex">AMEX</span>
+                  <span class="hc-card-network hc-card-network--unionpay">UnionPay</span>
+                  <span class="hc-card-network hc-card-network--diners">Diners</span>
+                  <span class="hc-card-network hc-card-network--discover">DISCOVER</span>
+                  <span class="hc-card-network hc-card-network--jcb">JCB</span>
+                  <span class="hc-card-network hc-card-network--mc">MC</span>
+                  <span class="hc-card-network hc-card-network--visa">VISA</span>
+                </div>
+                <div class="form-group">
+                  <label for="hc-card-name">{l s='Name on card'} <span class="hc-required-star">*</span></label>
+                  <input type="text" id="hc-card-name" class="form-control" autocomplete="cc-name" />
+                </div>
+                <div class="form-group hc-card-number-group">
+                  <label for="hc-card-number">{l s='Card number'} <span class="hc-required-star">*</span></label>
+                  <div class="hc-input-with-icon">
+                    <i class="icon-lock"></i>
+                    <input type="text" id="hc-card-number" class="form-control" placeholder="0000 0000 0000 0000" autocomplete="cc-number" inputmode="numeric" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="form-group col-sm-6">
+                    <label for="hc-card-exp">{l s='Expiration date'} <span class="hc-required-star">*</span></label>
+                    <input type="text" id="hc-card-exp" class="form-control" placeholder="MM/YY" autocomplete="cc-exp" inputmode="numeric" />
+                  </div>
+                  <div class="form-group col-sm-6">
+                    <label for="hc-card-cvv">{l s='Security code'} <span class="hc-required-star">*</span></label>
+                    <div class="hc-input-with-icon hc-input-with-icon--right">
+                      <input type="text" id="hc-card-cvv" class="form-control" placeholder="CVV" autocomplete="cc-csc" inputmode="numeric" />
+                      <i class="icon-info-circle hc-input-info"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="hc-card-zip">{l s='Billing ZIP code'} <span class="hc-required-star">*</span></label>
+                  <input type="text" id="hc-card-zip" class="form-control" autocomplete="postal-code" />
+                </div>
+              </div>
+            </div>
+
+            {* Keep original HOOK_PAYMENT output rendered but hidden so JS can read URLs *}
+            <div class="hc-legacy-payment-hidden" style="display:none;">
+                {block name='displayPayment'}
+                    <div id="HOOK_PAYMENT">
+                        {$HOOK_PAYMENT}
+                    </div>
+                {/block}
+            </div>
+        {/if}
         {if !$opc}
             {block name='order_payment_classic_cart_summary'}
                 <div id="order-detail-content" class="table_block table-responsive">
@@ -323,16 +396,12 @@
                 </div> <!-- end order-detail-content -->
             {/block}
         {/if}
-        {if $opc}
-            <div id="opc_payment_methods-content">
-        {/if}
-        {block name='displayPayment'}
-            <div id="HOOK_PAYMENT">
-                {$HOOK_PAYMENT}
-            </div>
-        {/block}
-        {if $opc}
-            </div> <!-- end opc_payment_methods-content -->
+        {if !$opc}
+            {block name='displayPayment'}
+                <div id="HOOK_PAYMENT">
+                    {$HOOK_PAYMENT}
+                </div>
+            {/block}
         {/if}
     {else}
         <p class="alert alert-warning">{l s='No payment modules have been installed.'}</p>
