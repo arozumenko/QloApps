@@ -4028,18 +4028,20 @@ body#category .header-rmsearch-wrapper .hc-search-bar {
    only shows it on the landing search panel. */
 body#category .header-rmsearch-wrapper .hc-business { display: none; }
 
-/* Result cards — Hotels.com card chrome. */
-body#category #category_data_cont { padding-top: 8px; }
+/* Result cards — Hotels.com flat row style. */
+body#category #category_data_cont { padding-top: 0; border-top: 1px solid #e6e6e6; }
 body#category .room_cont {
   background: #fff;
-  border: 1px solid #d4d4d4;
-  border-radius: 12px;
-  margin-bottom: 16px;
-  padding: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
-  transition: box-shadow .15s ease;
+  border: none;
+  border-bottom: 1px solid #e6e6e6;
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 20px 0;
+  box-shadow: none;
+  transition: none;
 }
-body#category .room_cont:hover { box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
+body#category .room_cont:hover { box-shadow: none; background: #fafafa; }
+body#category .room_cont:last-child { border-bottom: none; }
 body#category .room_cont .room-type-image {
   border-radius: 8px;
   width: 100%;
