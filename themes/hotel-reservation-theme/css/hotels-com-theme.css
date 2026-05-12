@@ -4164,3 +4164,22 @@ body#category .hc-search-bar {
   overflow: visible !important;
 }
 
+
+/* Remove borders from sidebar filter panels and results list container */
+/* Sidebar filter panel cards (Amenities, Price) */
+body#category .layered_filter_cont {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+/* Results list container top divider */
+body#category #category_data_cont {
+  border: none !important;
+  border-top: none !important;
+}
+/* Also remove any border from the sort+results wrapper */
+body#category .cat_cont,
+body#category #center_column > .clearfix {
+  border: none !important;
+  box-shadow: none !important;
+}
