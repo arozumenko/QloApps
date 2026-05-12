@@ -4032,16 +4032,15 @@ body#category .header-rmsearch-wrapper .hc-business { display: none; }
 body#category #category_data_cont { padding-top: 0; border-top: 1px solid #e6e6e6; }
 body#category .room_cont {
   background: #fff;
-  border: none;
-  border-bottom: 1px solid #e6e6e6;
-  border-radius: 0;
-  margin-bottom: 0;
-  padding: 20px 0;
-  box-shadow: none;
-  transition: none;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  transition: box-shadow .15s ease;
 }
-body#category .room_cont:hover { box-shadow: none; background: #fafafa; }
-body#category .room_cont:last-child { border-bottom: none; }
+body#category .room_cont:hover { box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+body#category .room_cont:last-child { margin-bottom: 0; }
 body#category .room_cont .room-type-image {
   border-radius: 8px;
   width: 100%;
