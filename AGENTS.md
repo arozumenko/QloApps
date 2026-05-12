@@ -278,6 +278,51 @@ Five workflow skills under `.claude/skills/` (migrated from `microsoft/azure-dev
 
 Prefer these skills over ad-hoc MCP tool use — they encode "ask once for project/team, fall back to listing" guards that avoid unnecessary calls.
 
+### Knowledge Graph (graphify)
+
+A structural knowledge graph of the full codebase lives at `.agents/graphify-out/`. Use it **before grepping cold** when you need to trace call chains, find which classes a controller depends on, or understand cross-module coupling.
+
+**Quick-start commands** (run from repo root):
+
+```bash
+# Ask a question about the codebase
+graphify query "how does HotelBookingDetail connect to Order"
+
+# Trace the shortest path between two concepts
+graphify path "Cart" "HotelBookingDetail"
+
+# Full explanation of a class and its connections
+graphify explain "HotelRoomTypeFeaturePricing"
+```
+
+All three commands read `.agents/graphify-out/graph.json` — no network, no LLM tokens.
+
+**Per-community wiki** (3,891 articles, one per community cluster) is at `.agents/graphify-out/wiki/`. Start at `index.md` for navigation, then read a community article to get the key nodes and cross-community edges before diving into code.
+
+**Named communities (top 5 by size):**
+
+| Community | Size | What it covers |
+|-----------|------|----------------|
+| Core PrestaShop Classes | 349 nodes | `classes/`, Tools, Translate, ObjectModel |
+| Admin Controllers | 320 nodes | `controllers/admin/` |
+| Front Controllers | 315 nodes | `controllers/front/` |
+| Tools & Utilities | 252 nodes | `classes/Tools.php`, helpers |
+| Database Schema | 236 nodes | SQL, Db class, table definitions |
+
+**When to use it:**
+
+- `rca-investigator` — before tracing a bug, run `graphify path "SymptomClass" "SuspectClass"` to find the shortest call chain
+- `tech-lead` — before decomposing a story, run `graphify query "affected components for [feature]"` to surface hidden dependencies
+- `Explore` / `js-dev` — use `graphify explain "ClassName"` to see all callers/callees before touching a class
+
+**Incremental update** (after code changes):
+
+```bash
+cd .agents && graphify --update /path/to/changed/dir
+```
+
+**Hotel-domain semantic graph** (design rationale, hook relationships) is at `.agents/graphify-hotelres/` once the semantic extraction run completes. It covers `modules/hotelreservationsystem/` with LLM-extracted edges that the AST run cannot see.
+
 ### Override of upstream "Agents must not" rules
 
 The upstream rules forbid agents from running git commands or modifying core files automatically. In this fork:
