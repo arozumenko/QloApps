@@ -1,0 +1,8 @@
+.git
+.idea
+.vscode
+.claude
+.agents
+cache/smarty/compile/*
+cache/smarty/cache/*
+log/*

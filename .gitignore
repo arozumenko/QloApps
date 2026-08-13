@@ -268,3 +268,27 @@ tests/__pycache__/
 octobots/
 .octobots/
 .env.octobots
+
+# --- Local dev harness (fork-specific) ---
+# Agent session state, transcripts, caches and credentials - never commit
+/.claude/projects/
+/.claude/worktrees/
+/.claude/plugins/
+/.claude/file-history/
+/.claude/cache/
+/.claude/backups/
+/.claude/tasks/
+/.claude/chrome/
+/.claude/history.jsonl
+/.claude/.claude.json
+/.claude/.last-cleanup
+/.claude/settings.local.json
+/.claude/mcp-needs-auth-cache.json
+# Generated knowledge-graph output (regenerate with graphify)
+/.agents/graphify-out/
+/.agents/graphify-hotelres/
+# Octobots runtime state
+/.octobots/relay.db
+/.octobots/notify.log
+/.octobots/.pane-map
+/.octobots/workers/**/.env.worker

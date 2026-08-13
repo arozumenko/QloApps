@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --sql-mode=
+    environment:
+      MYSQL_ROOT_PASSWORD: qloapps
+      MYSQL_DATABASE: qloapps
+      MYSQL_USER: qloapps
+      MYSQL_PASSWORD: qloapps
+    ports:
+      - "3307:3306"
+    volumes:
+      - qloapps-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pqloapps"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./docker
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "9988:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/apache-vhost.conf:/etc/apache2/sites-available/000-default.conf:ro
+
+volumes:
+  qloapps-db:
