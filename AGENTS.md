@@ -282,9 +282,11 @@ Prefer these skills over ad-hoc MCP tool use — they encode "ask once for proje
 
 A structural knowledge graph of the full codebase lives at `.agents/graphify-out/`. Use it **before grepping cold** when you need to trace call chains, find which classes a controller depends on, or understand cross-module coupling.
 
-**Quick-start commands** (run from repo root):
+**Quick-start commands** (run from `.agents/` — the CLI resolves `graphify-out/graph.json` relative to the current directory, so from the repo root it errors with "graph file not found"):
 
 ```bash
+cd .agents
+
 # Ask a question about the codebase
 graphify query "how does HotelBookingDetail connect to Order"
 
@@ -296,6 +298,8 @@ graphify explain "HotelRoomTypeFeaturePricing"
 ```
 
 All three commands read `.agents/graphify-out/graph.json` — no network, no LLM tokens.
+
+The CLI is installed as a `uv` tool (`uv tool install graphifyy`), exposing `graphify` and `graphify-mcp`. The same graph is also served over MCP as the **`graphify`** server (wired in `.mcp.json`), so agents can call its tools directly instead of shelling out.
 
 **Per-community wiki** (3,891 articles, one per community cluster) is at `.agents/graphify-out/wiki/`. Start at `index.md` for navigation, then read a community article to get the key nodes and cross-community edges before diving into code.
 
